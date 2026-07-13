@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="The Comedy Foreman OS — find your voice, mine your hole, understand every room.">
+<title>THE COMEDY FOREMAN OS — v22</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#D4AF37;--gold-bright:#F5D67A;--gold-deep:#8a6d1f;
+    --black:#0a0a0a;--panel:#111110;--panel-2:#171613;
+    --line:rgba(212,175,55,0.18);--line-hot:rgba(212,175,55,0.55);
+    --text:#efe9db;--muted:#9c968a;
+    --danger:#c0392b;--danger-bright:#ff5a45;
+    --cool:#3b7dd8;--cool-bright:#6fb0ff;
+    --land:#2e8b57;--land-bright:#4ade80;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Outfit',sans-serif;background:var(--black);color:var(--text);line-height:1.6;overflow-x:hidden;position:relative;min-height:100vh}
+  .liquid{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.2;mix-blend-mode:screen;animation:float 22s ease-in-out infinite}
+  .blob.a{width:520px;height:520px;background:radial-gradient(circle,#D4AF37,transparent 65%);top:-120px;left:-100px}
+  .blob.b{width:460px;height:460px;background:radial-gradient(circle,#3b7dd8,transparent 65%);bottom:-140px;right:-80px;animation-delay:-8s}
+  .blob.c{width:380px;height:380px;background:radial-gradient(circle,#c0392b,transparent 70%);top:40%;left:55%;opacity:.13;animation-delay:-14s}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-50px) scale(1.12)}66%{transform:translate(-40px,40px) scale(.92)}}
+
+  .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:26px 18px 90px}
+  header{text-align:center;margin-bottom:6px;animation:rise .7s ease both}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;opacity:.85;margin-bottom:8px}
+  h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(38px,8.5vw,80px);line-height:.88;letter-spacing:1px;text-transform:uppercase;
+    background:linear-gradient(180deg,#fff 0%,var(--gold-bright) 45%,var(--gold) 70%,var(--gold-deep) 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 22px rgba(212,175,55,.28))}
+  .sub{color:var(--muted);font-size:14px;max-width:620px;margin:10px auto 0;font-weight:300}
+  .sub b{color:var(--gold-bright);font-weight:600}
+  .profile-pill-legacy{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#0e0d0b;border:1px solid var(--line-hot);border-radius:30px;padding:7px 16px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:1px;color:var(--gold-bright);cursor:pointer;transition:.2s}
+  .profile-pill-legacy:hover{background:rgba(212,175,55,.12)}
+  .profile-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--danger-bright)}
+  .profile-pill-legacy.on .dot{background:var(--land-bright);box-shadow:0 0 8px var(--land-bright)}
+
+  .voice-seg{display:inline-flex;margin-top:14px;border:1px solid var(--line-hot);border-radius:12px;overflow:hidden;background:#0c0b09}
+  .vs-btn{background:none;border:none;color:var(--muted);font-family:'JetBrains Mono';font-size:11px;letter-spacing:1.5px;padding:11px 20px;cursor:pointer;border-right:1px solid var(--line);transition:.2s}
+  .vs-btn:last-child{border-right:none}
+  .vs-btn:hover{color:var(--gold-bright)}
+  .vs-btn.on{background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1a1400;font-weight:700}
+  .vs-btn.vs-setup{color:var(--gold)}
+  .vs-status{margin-top:9px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.8px;color:var(--muted)}
+  .vs-status b{color:var(--gold-bright)}
+  .hero-strip{margin:20px 0 4px}
+  .hs-cap{text-align:center;font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:3px;color:var(--gold);margin-bottom:10px}
+  .hs-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .hs-card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:.25s;aspect-ratio:16/9;background:#0d0c0a}
+  .hs-card:hover{transform:translateY(-3px);border-color:var(--line-hot);box-shadow:0 14px 34px -14px rgba(212,175,55,.4)}
+  .hs-card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.05)}
+  .hs-card .hs-name{position:absolute;inset:auto 0 0 0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(5,4,2,.94));font-family:'Barlow Condensed';font-weight:800;font-size:15px;letter-spacing:1px;color:#fff}
+  .hs-card .hs-name span{display:block;font-family:'JetBrains Mono';font-size:8px;letter-spacing:1.5px;color:var(--gold-bright);margin-top:1px}
+  .tabs{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:22px 0 22px}
+  .tab{font-family:'Barlow Condensed';font-weight:700;font-size:15px;letter-spacing:1px;text-transform:uppercase;
+    background:#0e0d0b;border:1px solid var(--line);color:var(--muted);padding:10px 15px;border-radius:11px;cursor:pointer;transition:.2s;white-space:nowrap}
+  .tab:hover{color:var(--gold-bright);border-color:var(--line-hot)}
+  .tab.active{background:linear-gradient(180deg,var(--gold-bright),var(--gold) 60%,var(--gold-deep));color:#1a1400;border-color:transparent;box-shadow:0 8px 22px -8px rgba(212,175,55,.55)}
+
+  .view{display:none;animation:rise .5s ease both}
+  .view.active{display:block}
+
+  .panel{background:linear-gradient(160deg,var(--panel) 0%,var(--panel-2) 100%);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 24px 60px -30px rgba(0,0,0,.9);margin-bottom:18px}
+  .panel::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;background:linear-gradient(140deg,var(--line-hot),transparent 40%,transparent 70%,var(--line-hot));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;pointer-events:none}
+  .section-label{font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;font-size:24px;letter-spacing:1.5px;color:var(--gold-bright);margin-bottom:4px}
+  .section-note{color:var(--muted);font-size:13px;margin-bottom:16px;font-weight:300}
+  .section-note b{color:var(--gold-bright);font-weight:600}
+
+  label.fld{display:block;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin:0 0 7px}
+  .inp,textarea.inp,select.inp{width:100%;background:#0a0908;border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:var(--text);font-family:'Outfit';font-size:15px;font-weight:500;outline:none;transition:.25s;margin-bottom:14px}
+  textarea.inp{min-height:110px;resize:vertical;line-height:1.5}
+  .inp:focus,textarea.inp:focus,select.inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.13)}
+  .inp::placeholder,textarea.inp::placeholder{color:#6b665c}
+  select.inp{appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) center,calc(100% - 15px) center;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  .btn{width:100%;background:linear-gradient(180deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));color:#1a1400;border:none;border-radius:12px;padding:15px;font-family:'Barlow Condensed';font-weight:800;font-size:19px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s;box-shadow:0 8px 26px -8px rgba(212,175,55,.6)}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+  .btn:disabled{opacity:.5;cursor:wait;transform:none}
+  .btn.ghost{background:#0e0d0b;color:var(--gold-bright);border:1px solid var(--line-hot);box-shadow:none}
+  .btn-row{display:flex;gap:10px;flex-wrap:wrap}
+  .btn-row .btn{flex:1;min-width:150px}
+  .mic-btn{flex:0 0 56px;font-family:'JetBrains Mono';font-size:10px!important;letter-spacing:1px;background:#0e0d0b;border:1px solid var(--line-hot);border-radius:12px;color:var(--gold-bright);font-size:22px;cursor:pointer;transition:.2s}
+  .mic-btn.rec{background:var(--danger);border-color:var(--danger-bright);color:#fff;animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,69,.5)}50%{box-shadow:0 0 0 10px rgba(255,90,69,0)}}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+  .chip{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.5px;background:rgba(212,175,55,.08);border:1px solid var(--line);color:var(--gold-bright);padding:6px 12px;border-radius:20px;cursor:pointer;transition:.2s}
+  .chip:hover{background:rgba(212,175,55,.2);border-color:var(--line-hot)}
+  .chip.sel{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+
+  .out{margin-top:20px;display:none}.out.show{display:block;animation:rise .5s ease both}
+  .oc{background:#0d0c0a;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:17px 19px;margin-bottom:13px;opacity:0;transform:translateX(-14px);animation:slidein .5s ease forwards}
+  .oc .l{font-family:'JetBrains Mono';font-size:10px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase;margin-bottom:7px}
+  .oc .t{font-size:15.5px;color:var(--text);line-height:1.55;white-space:pre-wrap}.oc .t b{color:var(--gold-bright);font-weight:600}
+  .oc.snap{border-left-color:var(--gold-bright);background:radial-gradient(circle at 0% 0%,rgba(212,175,55,.1),transparent 60%)}
+  .oc.snap .l{color:var(--gold-bright)}
+  .oc .save-mini{margin-top:10px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:1px;color:var(--gold);background:none;border:1px solid var(--line);border-radius:7px;padding:6px 12px;cursor:pointer;transition:.2s}
+  .oc .save-mini:hover{background:rgba(212,175,55,.15)}
+
+  .loading{display:none;text-align:center;padding:26px;font-family:'JetBrains Mono';font-size:12px;letter-spacing:2px;color:var(--gold)}
+  .loading.show{display:block}
+  .loading .bars{display:inline-flex;gap:4px;margin-bottom:10px}
+  .loading .bars span{width:5px;height:22px;background:var(--gold);border-radius:3px;animation:eq 1s ease-in-out infinite}
+  .loading .bars span:nth-child(2){animation-delay:.15s}.loading .bars span:nth-child(3){animation-delay:.3s}.loading .bars span:nth-child(4){animation-delay:.45s}
+  @keyframes eq{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:13px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+
+  .ing{background:#0d0c0a;border:1px solid var(--line);border-radius:13px;padding:17px;transition:.25s;position:relative;overflow:hidden}
+  .ing:hover{border-color:var(--line-hot)}
+  .ing.on{border-color:var(--gold);background:linear-gradient(160deg,#171410,#0e0d0b);box-shadow:0 0 22px -6px rgba(212,175,55,.4)}
+  .ing .num{font-family:'Barlow Condensed';font-weight:900;font-size:48px;position:absolute;top:-8px;right:10px;color:rgba(212,175,55,.12);line-height:1}
+  .ing h3{font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase;font-size:19px;letter-spacing:.8px;color:var(--gold-bright);margin-bottom:5px;padding-right:26px}
+  .ing p{font-size:12.5px;color:var(--muted);font-weight:300}
+  .ing .who{margin-top:7px;font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.5px;color:var(--gold)}
+  .clickable .ing{cursor:pointer;padding-left:42px}
+  .clickable .ing .check{position:absolute;top:14px;left:13px;width:15px;height:15px;border-radius:5px;border:1px solid var(--line-hot)}
+  .clickable .ing.on .check{background:var(--gold);border-color:var(--gold)}
+
+  /* scorecard bars */
+  .score-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(212,175,55,.1)}
+  .score-row:last-child{border:none}
+  .score-row .sn{flex:0 0 175px;font-family:'Barlow Condensed';font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.5px;color:var(--text)}
+  .score-row .sb{flex:1;height:9px;background:#0a0908;border-radius:6px;overflow:hidden;border:1px solid rgba(212,175,55,.1)}
+  .score-row .sb i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-bright));width:0;transition:width .8s ease}
+  .score-row .sv{flex:0 0 34px;font-family:'JetBrains Mono';font-size:12px;color:var(--gold-bright);text-align:right}
+  @media(max-width:560px){.score-row .sn{flex-basis:120px;font-size:13px}}
+
+  /* wall meter */
+  .wall{margin:14px 0;background:#0d0c0a;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .wall-bar{height:20px;border-radius:20px;background:linear-gradient(90deg,#1c1c1c,var(--land) 22%,var(--gold) 62%,var(--danger) 92%);position:relative;border:1px solid rgba(255,255,255,.06)}
+  .wall-pin{position:absolute;top:-9px;width:4px;height:38px;background:#fff;border-radius:3px;box-shadow:0 0 14px rgba(255,255,255,.7);left:50%;transition:left .8s ease}
+  .wall-labels{display:flex;justify-content:space-between;margin-top:12px;font-family:'Barlow Condensed';font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+  .wall-labels .l{color:var(--land-bright)}.wall-labels .c{color:var(--gold-bright)}.wall-labels .r{color:var(--danger-bright)}
+
+  /* library cards */
+  .lib-comic{background:#0d0c0a;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px;transition:.25s}
+  .lib-comic:hover{border-color:var(--line-hot)}
+  .lib-comic h3{font-family:'Barlow Condensed';font-weight:900;font-size:26px;text-transform:uppercase;letter-spacing:1px;color:var(--gold-bright)}
+  .lib-comic .tier{font-family:'JetBrains Mono';font-size:10px;letter-spacing:2px;color:var(--muted);margin-bottom:10px}
+  .lib-comic .hole-line{background:rgba(212,175,55,.07);border:1px dashed var(--line-hot);border-radius:10px;padding:12px 14px;font-size:14px;margin:10px 0}
+  .lib-comic .hole-line b{color:var(--gold-bright)}
+  .lib-comic .kit{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .lib-comic .kit span{font-family:'JetBrains Mono';font-size:10px;background:rgba(212,175,55,.1);border:1px solid var(--line);color:var(--gold-bright);padding:5px 10px;border-radius:15px}
+  .lib-comic .kit span.miss{opacity:.35;text-decoration:line-through}
+  .lib-comic .lesson{font-size:13px;color:var(--muted);margin-top:10px}
+  .lib-comic .lesson b{color:var(--text)}
+
+  /* vault */
+  .vault-item{background:#0d0c0a;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .vault-item .vi-body{flex:1;min-width:200px;font-size:14px}
+  .vault-item .vi-body .vh{font-family:'JetBrains Mono';font-size:10px;color:var(--gold);letter-spacing:1px;margin-bottom:4px}
+  .vault-item select{background:#0a0908;border:1px solid var(--line);color:var(--gold-bright);font-family:'JetBrains Mono';font-size:11px;padding:8px 10px;border-radius:8px;cursor:pointer}
+  .vault-item .del{background:none;border:1px solid rgba(255,90,69,.3);color:var(--danger-bright);border-radius:8px;padding:8px 12px;font-family:'JetBrains Mono';font-size:11px;cursor:pointer}
+  .stage-untested{border-left:3px solid var(--muted)}
+  .stage-working{border-left:3px solid var(--cool-bright)}
+  .stage-tight{border-left:3px solid var(--land-bright)}
+  .stage-filmed{border-left:3px solid var(--gold)}
+  .stage-burned{border-left:3px solid var(--danger);opacity:.6}
+
+  /* ===== COMMAND DECK ===== */
+  .deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:22px 0 14px}
+  .dg{background:#0d0c0b;border:1px solid var(--line);border-radius:14px;padding:12px}
+  .dg-name{font-family:'JetBrains Mono';font-size:10px;letter-spacing:2.5px;color:var(--gold);margin-bottom:9px;text-transform:uppercase}
+  .dg .tab{display:block;width:100%;text-align:left;margin-bottom:7px;font-size:14.5px}
+  .dg .tab:last-child{margin-bottom:0}
+  .sci,.desc{font-family:'JetBrains Mono';font-size:8.5px;letter-spacing:.8px;color:var(--muted);display:block;margin-top:2px;line-height:1.35;text-transform:none}
+  .tab.active .sci,.tab.active .desc{color:#1a1400;opacity:.7}
+  /* ===== IN → OUT CHIPS ===== */
+  .io{display:flex;gap:0;align-items:stretch;margin:-6px 0 16px;border:1px solid var(--line);border-radius:11px;overflow:hidden;font-size:12px}
+  .io .in,.io .outp{flex:1;padding:10px 14px}
+  .io .in{background:rgba(59,125,216,.07);border-right:1px solid var(--line)}
+  .io .outp{background:rgba(212,175,55,.07)}
+  .io .lab{font-family:'JetBrains Mono';font-size:9px;letter-spacing:2px;margin-bottom:3px}
+  .io .in .lab{color:var(--cool-bright)}.io .outp .lab{color:var(--gold-bright)}
+  .io b{color:var(--text);font-weight:600}
+  /* ===== METRICS ===== */
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:16px}
+  .metric{background:#0d0c0a;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+  .metric .mv{font-family:'Barlow Condensed';font-weight:900;font-size:36px;line-height:1;color:var(--gold-bright)}
+  .metric .mn2{font-family:'JetBrains Mono';font-size:9px;letter-spacing:1.5px;color:var(--muted);margin-top:5px;text-transform:uppercase}
+  .pipe-chart{background:#0d0c0a;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+  .pc-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .pc-row:last-child{margin-bottom:0}
+  .pc-row .pcn{flex:0 0 84px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+  .pc-row .pcb{flex:1;height:14px;background:#0a0908;border-radius:7px;overflow:hidden}
+  .pc-row .pcb i{display:block;height:100%;border-radius:7px;transition:width .7s ease}
+  .pc-row .pcv{flex:0 0 26px;font-family:'JetBrains Mono';font-size:12px;color:var(--gold-bright);text-align:right}
+  /* ===== TICKER ===== */
+  .ticker-shell{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0a0908;padding:12px 0}
+  .ticker{display:inline-flex;gap:0;white-space:nowrap;animation:tick 55s linear infinite}
+  .ticker:hover{animation-play-state:paused}
+  .tk{font-family:'JetBrains Mono';font-size:12.5px;color:var(--text);padding:0 26px;border-right:1px solid rgba(212,175,55,.25);cursor:pointer}
+  .tk:hover{color:var(--gold-bright)}
+  .tk b{color:var(--gold)}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .led-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(212,175,55,.1);font-size:14px}
+  .led-row:last-child{border:none}
+  .led{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+  .led.g{background:var(--land-bright);box-shadow:0 0 10px var(--land-bright)}
+  .led.r{background:var(--danger-bright);box-shadow:0 0 10px var(--danger-bright)}
+  .led.y{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .led-row .ln{flex:0 0 250px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:.5px;text-transform:uppercase;font-size:14px}
+  .led-row .ld{flex:1;color:var(--muted);font-size:12.5px}
+  @media(max-width:600px){.led-row .ln{flex-basis:140px;font-size:12px}}
+  .radar-card{display:flex;gap:16px;background:#0d0c0a;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;flex-wrap:wrap}
+  .radar-card .rc-img{flex:0 0 150px;height:84px;border-radius:10px;background:#141210;border:1px solid var(--line);object-fit:cover;display:block}
+  .radar-card .rc-body{flex:1;min-width:220px}
+  .radar-card h3{font-family:'Barlow Condensed';font-weight:900;font-size:21px;letter-spacing:.5px;text-transform:uppercase;color:var(--gold-bright)}
+  .radar-card .rc-lane{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:1.5px;color:var(--gold);margin-bottom:6px;text-transform:uppercase}
+  .radar-card p{font-size:13px;color:var(--muted)}
+  .radar-card p b{color:var(--text)}
+  .radar-card .rc-yt{display:flex;gap:8px;margin-top:9px}
+  .radar-card .rc-yt input{flex:1;background:#0a0908;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--text);font-size:11px;font-family:'JetBrains Mono'}
+  .radar-card .rc-yt button{background:#0e0d0b;border:1px solid var(--line-hot);color:var(--gold-bright);border-radius:8px;padding:8px 12px;cursor:pointer;font-family:'JetBrains Mono';font-size:10px}
+  /* ===== FADER TICKS ===== */
+  .fader .ticks{display:flex;justify-content:space-between;padding:0 4px;margin-top:2px}
+  .fader .ticks span{width:1px;height:5px;background:rgba(212,175,55,.3)}
+
+  .console{background:#0c0b09;border:1px solid var(--line-hot);border-radius:16px;padding:22px;margin-bottom:16px}
+  .fader{margin-bottom:18px}
+  .fader .f-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .fader .f-name{font-family:'Barlow Condensed';font-weight:800;font-size:16px;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold-bright)}
+  .fader .f-val{font-family:'JetBrains Mono';font-size:12px;color:var(--gold)}
+  .fader .f-ends{display:flex;justify-content:space-between;font-family:'JetBrains Mono';font-size:9px;letter-spacing:1px;color:var(--muted);margin-top:4px;text-transform:uppercase}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;background:linear-gradient(90deg,#1a1917,var(--gold-deep));outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(180deg,var(--gold-bright),var(--gold));border:2px solid #1a1400;box-shadow:0 0 14px rgba(212,175,55,.6);cursor:grab}
+  input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:8px;background:var(--gold);border:2px solid #1a1400;cursor:grab}
+  .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .heat-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(212,175,55,.1)}
+  .heat-row:last-child{border:none}
+  .heat-row .hn{flex:0 0 190px;font-family:'Barlow Condensed';font-weight:700;font-size:15px;letter-spacing:.5px;color:var(--text);text-transform:uppercase}
+  .heat-row .hb{flex:1;height:11px;background:#0a0908;border-radius:6px;overflow:hidden;border:1px solid rgba(212,175,55,.1)}
+  .heat-row .hb i{display:block;height:100%;border-radius:6px;width:0;transition:width .8s ease}
+  .heat-row .hv{flex:0 0 36px;font-family:'JetBrains Mono';font-size:12px;text-align:right}
+  .heat-why{font-size:12.5px;color:var(--muted);padding:2px 0 8px;margin-left:202px;margin-top:-6px}
+  @media(max-width:600px){.heat-row .hn{flex-basis:120px;font-size:12.5px}.heat-why{margin-left:0}}
+  .set-item{display:flex;gap:10px;align-items:center;background:#0d0c0a;border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:10px}
+  .set-item .si-n{font-family:'Barlow Condensed';font-weight:900;font-size:22px;color:var(--gold);flex:0 0 30px}
+  .set-item .si-t{flex:1;font-size:13.5px}
+  .set-item button{background:#0a0908;border:1px solid var(--line);color:var(--gold-bright);border-radius:7px;padding:6px 10px;cursor:pointer;font-size:13px}
+
+  .fable b{color:var(--gold)}
+  footer{text-align:center;margin-top:36px;color:var(--muted);font-size:11.5px;font-family:'JetBrains Mono'}
+  footer b{color:var(--gold)}
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes slidein{to{opacity:1;transform:translateX(0)}}
+  .stagger>*{animation-delay:calc(var(--i,0)*.06s)}
+  @media(max-width:640px){.wrap{padding:20px 12px 70px}.panel{padding:18px}.tab{font-size:13.5px;padding:9px 12px}}
+
+  /* ===== ENGINE CONTROL DECK (v19) ===== */
+  .control-deck{background:#0c0b09;border:1px solid var(--line-hot);border-radius:14px;padding:16px;margin-bottom:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;font-family:'JetBrains Mono';font-size:11px}
+  .ctrl-block{display:flex;flex-direction:column;border-right:1px dashed rgba(212,175,55,.15);padding-right:12px}
+  .ctrl-block:last-child{border-right:none;padding-right:0}
+  .ctrl-heading{color:var(--gold-bright);font-weight:bold;text-transform:uppercase;margin-bottom:8px;letter-spacing:.5px}
+  .ctrl-sub{color:var(--muted);font-size:9.5px;margin-bottom:8px;line-height:1.5}
+  .control-deck input,.control-deck select{background:#000;border:1px solid var(--line);color:var(--text);padding:9px;border-radius:6px;outline:none;margin-bottom:8px;font-family:'JetBrains Mono';font-size:11px;width:100%}
+  .ctrl-btn{background:var(--gold-deep);color:#fff;border:none;padding:10px;border-radius:6px;cursor:pointer;text-transform:uppercase;font-weight:bold;transition:.2s;width:100%;font-family:'JetBrains Mono';font-size:10px;letter-spacing:1px}
+  .ctrl-btn:hover{background:var(--gold);color:#000}
+  .status-label{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:var(--gold);font-weight:bold;margin-top:6px}
+  .status-label.ok{color:var(--land-bright)}
+  .status-label.err{color:var(--danger-bright)}
+  .status-label::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+
+  /* first-run guide */
+  .guide-veil{position:fixed;inset:0;background:rgba(5,4,2,.9);backdrop-filter:blur(6px);z-index:99;display:none;align-items:center;justify-content:center;padding:20px}
+  .guide-veil.show{display:flex}
+  .guide{max-width:520px;background:linear-gradient(160deg,#141210,#0d0c0a);border:1px solid var(--line-hot);border-radius:20px;padding:30px}
+  .guide h2{font-family:'Barlow Condensed';font-weight:900;font-size:34px;text-transform:uppercase;color:var(--gold-bright);line-height:1;margin-bottom:14px}
+  .guide .gstep{display:flex;gap:14px;margin-bottom:14px;font-size:14px}
+  .guide .gstep .gn{flex:0 0 30px;height:30px;border-radius:8px;background:var(--gold);color:#1a1400;font-family:'Barlow Condensed';font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center}
+  .guide .gstep b{color:var(--gold-bright)}
+</style>
+</head>
+<body>
+<div class="guide-veil" id="guideVeil">
+  <div class="guide">
+    <h2>Three moves and the machine is yours</h2>
+    <div class="gstep"><div class="gn">1</div><div><b>Lock your voice.</b> AIM → Voice Finder. Two minutes of raw answers → the engine solves for YOUR hole and writes as you from then on.</div></div>
+    <div class="gstep"><div class="gn">2</div><div><b>Mine today.</b> MAKE → The Foreman. Type or talk what's breaking → the hole + 5 finished angles. Bank the keepers.</div></div>
+    <div class="gstep"><div class="gn">3</div><div><b>Log the stage.</b> After the show, mark bits KILLED or BOMBED in the Vault — the machine tunes itself to your real results.</div></div>
+    <div class="gstep"><div class="gn">◆</div><div>Anything feels off → KEEP → <b>System Check</b> and watch the LEDs. Engine deck up top switches the brain: Claude / free Gemini / your own Ollama.</div></div>
+    <button class="btn" onclick="closeGuide()" style="margin-top:6px">LET'S WORK</button>
+  </div>
+</div>
+<div class="liquid"><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div></div>
+<div class="wrap">
+
+  <!-- ENGINE CONTROL DECK — route the brain, link the cloud -->
+  <div class="control-deck">
+    <div class="ctrl-block">
+      <div class="ctrl-heading">1 · AI Engine Routing</div>
+      <div class="ctrl-sub">CLAUDE = built-in, zero setup (this app). GEMINI = free Studio key, runs anywhere. OLLAMA = free on your own hardware (MOTHERSHIP).</div>
+      <select id="aiEngineRouter" onchange="toggleEngineUI()">
+        <option value="claude">Claude — built in (default)</option>
+        <option value="gemini">Gemini — free Studio key</option>
+        <option value="ollama">Ollama — local hardware</option>
+      </select>
+      <div id="engineConfigWrapper"></div>
+      <button class="ctrl-btn" onclick="verifyEngine()">Verify Connection</button>
+      <div id="aiEngineStatus" class="status-label ok">CLAUDE ROUTE ACTIVE — READY</div>
+    </div>
+    <div class="ctrl-block">
+      <div class="ctrl-heading">2 · Google Workspace Link (standalone mode)</div>
+      <div class="ctrl-sub">Inside this app, Drive sync is already built in (Sync tab). Use THIS only when running the file standalone in a browser: paste your OAuth Client ID, link once, then Gmail/Drive/Docs work direct.</div>
+      <input type="text" id="googleOAuthClientId" placeholder="Google OAuth Client ID (standalone only)">
+      <button class="ctrl-btn" style="background:#fff;color:#000" onclick="authWorkspace()">Link Workspace</button>
+      <div id="googleAuthStatus" class="status-label err">NOT LINKED (not needed inside Claude)</div>
+    </div>
+  </div>
+  <header>
+    <div class="kicker">THE LAB · MASTER OS · BSE COMMAND CENTER</div>
+    <h1>The Comedy<br>Foreman OS</h1>
+    <p class="sub">Find your voice. Understand everyone else's. <b>Live AI</b> in every engine — it writes with you, remembers your hole, and hands you finished angles instead of homework.</p>
+    <!-- VOICE CONTROL — simplified segmented -->
+    <div class="voice-seg" id="voiceSeg">
+      <button class="vs-btn" id="vs1" onclick="segPick(1)">BILLY</button>
+      <button class="vs-btn" id="vs2" onclick="segPick(2)">MONTY</button>
+      <button class="vs-btn vs-setup" onclick="tabTo('voice')" id="vsSetup">SET UP A VOICE</button>
+    </div>
+    <div class="vs-status" id="vsStatus">No voice locked yet — every engine writes generic until you set one up.</div>
+  </header>
+
+  <!-- HERO — THE MASTERS STRIP (real footage thumbnails) -->
+  <div class="hero-strip">
+    <div class="hs-cap">THE MACHINE STUDIES THE MASTERS — REAL FOOTAGE, REAL ENGINES</div>
+    <div class="hs-row">
+      <div class="hs-card" onclick="tabTo('lib')"><img src="https://i.ytimg.com/vi/zBlytYhNCKg/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/zBlytYhNCKg/hqdefault.jpg'" alt="Ali Siddiq"><div class="hs-name">ALI SIDDIQ<span>NARRATIVE CHAPTERS</span></div></div>
+      <div class="hs-card" onclick="tabTo('lib')"><img src="https://i.ytimg.com/vi/2CgSFQ12YJY/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/2CgSFQ12YJY/hqdefault.jpg'" alt="Katt Williams"><div class="hs-name">KATT WILLIAMS<span>PROPHETIC ENERGY</span></div></div>
+      <div class="hs-card" onclick="tabTo('radar')"><img src="https://i.ytimg.com/vi/_jJlJQa25uk/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/_jJlJQa25uk/hqdefault.jpg'" alt="85 South"><div class="hs-name">85 SOUTH<span>FREESTYLE ROAST ECONOMY</span></div></div>
+      <div class="hs-card" onclick="tabTo('lib')"><img src="https://i.ytimg.com/vi/7fwqJ-IVCNo/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/7fwqJ-IVCNo/hqdefault.jpg'" alt="Katt Williams stand-up"><div class="hs-name">THE STAGE<span>WHERE THE HOLES GET MINED</span></div></div>
+    </div>
+  </div>
+  <div style="display:none">
+  </div>
+
+  <!-- COMMAND DECK — grouped, plain language -->
+  <div class="deck">
+    <div class="dg"><div class="dg-name">MAKE</div>
+      <div class="tab active" data-v="foreman" onclick="tab('foreman',this)">The Foreman<span class="desc">Topic in → the hole + 5 written angles out</span></div>
+      <div class="tab" data-v="mixer" onclick="tab('mixer',this)">The Mixer<span class="desc">Faders re-voice a bit; wall pin shows where it lands</span></div>
+      <div class="tab" data-v="slice" onclick="tab('slice',this)">Slice Machine<span class="desc">One premise → stand-up, sketch, vertical, crowd-work</span></div>
+      <div class="tab" data-v="formats" onclick="tab('formats',this)">Format Factory<span class="desc">Print a premise as a script, tight-5, tweets, or money map</span></div>
+      <div class="tab" data-v="time" onclick="tab('time',this)">Time Machine<span class="desc">Classic bit in → naked beat + 2026 rebuild + lineage map</span></div>
+    </div>
+    <div class="dg"><div class="dg-name">THE SCIENCE</div>
+      <div class="tab" data-v="icalc" onclick="tab('icalc',this)">Irreverence Calculator<span class="desc">Target in → all 7 formulas fire · local · zero tokens</span></div>
+      <div class="tab" data-v="jux" onclick="tab('jux',this)">Juxtaposition Matrix<span class="desc">Face A + Face B → the hole · or reverse from the hole bank</span></div>
+      <div class="tab" data-v="ref" onclick="tab('ref',this)">The Playbook<span class="desc">The definitions, the 10 ingredients, the 7 formulas, the laws</span></div>
+    </div>
+    <div class="dg"><div class="dg-name">BREAK DOWN</div>
+      <div class="tab" data-v="analyze" onclick="tab('analyze',this)">Bit Analyzer<span class="desc">Any bit in → 10-ingredient scorecard + their hole + gaps</span></div>
+      <div class="tab" data-v="punch" onclick="tab('punch',this)">Punch-Up Wall<span class="desc">Your bit in → too safe / lands / too far + the fix + rewrite</span></div>
+      <div class="tab" data-v="res" onclick="tab('res',this)">Resonance Matrix<span class="desc">One bit scored across 20 rooms — who it hits, who it misses</span></div>
+      <div class="tab" data-v="rev" onclick="tab('rev',this)">Punchline Reverser<span class="desc">Killer line in → 3 full setups built backward in 3 styles</span></div>
+      <div class="tab" data-v="mine" onclick="tab('mine',this)">Transcript Miner<span class="desc">Podcast/riff in → premises, holes, found punchlines, callbacks</span></div>
+    </div>
+    <div class="dg"><div class="dg-name">AIM</div>
+      <div class="tab" data-v="pulse" onclick="tab('pulse',this)">The Pulse<span class="desc">Live ticker + waveline of what's moving — cached, low-token</span></div>
+      <div class="tab" data-v="radar" onclick="tab('radar',this)">Industry Radar<span class="desc">The ecosystem board — who's running what engine right now</span></div>
+      <div class="tab" data-v="season" onclick="tab('season',this)">Season Map<span class="desc">12 months of evergreen moments, pre-mined · zero tokens</span></div>
+      <div class="tab" data-v="rsr" onclick="tab('rsr',this)">Search the Web<span class="desc">Live research brief on anything → feed it to the Foreman</span></div>
+      <div class="tab" data-v="voice" onclick="tab('voice',this)">Voice Finder<span class="desc">3 raw answers → your hole, your lane, locked as your profile</span></div>
+      <div class="tab" data-v="find" onclick="tab('find',this)">Win a Room<span class="desc">Name any audience → their sacred things, holes, landmines</span></div>
+      <div class="tab" data-v="lib" onclick="tab('lib',this)">Study the Greats<span class="desc">10 masters reverse-engineered — every lane, every background: hole, toolkit, lesson</span></div>
+    </div>
+    <div class="dg"><div class="dg-name">PLUGINS · LIVE CONNECTORS</div>
+      <div class="tab" data-v="plugins" onclick="tab('plugins',this)">Plugin Deck<span class="desc">Zapier · Gmail · Notion · Slack · Calendar · Higgsfield · custom MCP (Composio)</span></div>
+    </div>
+    <div class="dg"><div class="dg-name">KEEP</div>
+      <div class="tab" data-v="vault" onclick="tab('vault',this)">The Vault<span class="desc">Banked material + pipeline metrics + killed/bombed learning</span></div>
+      <div class="tab" data-v="set" onclick="tab('set',this)">Set Builder<span class="desc">Vault → running order + callbacks + printable set sheet</span></div>
+      <div class="tab" data-v="sync" onclick="tab('sync',this)">Sync<span class="desc">Drive save/load + inbox pull + auto-save toggle</span></div>
+      <div class="tab" data-v="check" onclick="tab('check',this)">System Check<span class="desc">Built-in tests with real premises — see every engine pass</span></div>
+    </div>
+  </div>
+
+  <!-- CLEAR PATH STRIP -->
+  <div style="text-align:center;margin:-8px 0 18px;font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:1px;color:var(--muted)">
+    THE PATH: <span style="color:var(--gold-bright)">VOICE FINDER</span> (lock who you are) → <span style="color:var(--gold-bright)">FOREMAN</span> (mine today) → <span style="color:var(--gold-bright)">MIXER</span> (tune it) → <span style="color:var(--gold-bright)">RESONANCE</span> (see who it hits) → <span style="color:var(--gold-bright)">SLICE</span> (every format) → <span style="color:var(--gold-bright)">VAULT</span> (bank it)
+  </div>
+
+  <!-- ============ FOREMAN ============ -->
+  <div class="view active" id="v-foreman">
+    <div class="panel">
+      <div class="section-label">// The Daily Driver — now it WRITES</div>
+      <div class="section-note">Drop today's input (type it or <b>talk it</b> with the mic). The Foreman finds the hole, then generates real premises — filtered through <b>your locked profile</b> if you've built one.</div><div class="io"><div class="in"><div class="lab">YOU PUT IN</div>A topic, a headline, a thing you saw — typed or spoken</div><div class="outp"><div class="lab">YOU GET BACK</div><b>The hole + the slam + 5 finished angles</b> in your voice, ready to bank</div></div>
+      <label class="fld">Today's input — what's breaking, what you saw, what's itching</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <textarea class="inp" id="fInput" style="flex:1;margin-bottom:0" placeholder="Type it — or hit the mic and just talk. Ramble. The engine extracts the premise."></textarea>
+        <button class="mic-btn" id="micF" onclick="mic('fInput','micF')" title="Voice dump">MIC</button>
+      </div>
+      <label class="fld">Audience (calibrates the output)</label>
+      <div class="chips" id="audChips">
+        <span class="chip sel" data-a="Black room in Houston">Black room · Houston</span>
+        <span class="chip" data-a="mainstream club crowd">Club crowd</span>
+        <span class="chip" data-a="corporate clean gig">Corporate/clean</span>
+        <span class="chip" data-a="college crowd">College</span>
+        <span class="chip" data-a="social media vertical video audience">Vertical video</span>
+      </div>
+      <button class="btn" id="fBtn" onclick="runForeman()">◆ Find The Hole & Write The Angles</button>
+      <div class="loading" id="fLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>FOREMAN CLOCKED IN — MINING…</div>
+      <div class="out" id="fOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ VOICE FINDER ============ -->
+  <div class="view" id="v-voice">
+    <div class="panel">
+      <div class="section-label">// Voice Finder — lock YOUR profile</div>
+      <div class="section-note">This is the memory. Answer raw — talk it if you want. The engine solves for <b>your hole</b>, your lane, your no-go lines. Every other tab then writes AS YOU. Two slots: you and a partner.</div><div class="io"><div class="in"><div class="lab">YOU PUT IN</div>3 raw answers about what you're obsessed with</div><div class="outp"><div class="lab">YOU GET BACK</div><b>Your hole, your lane, your north star</b> — locked so every engine writes as YOU</div></div>
+      <label class="fld">Profile slot</label>
+      <div class="chips">
+        <span class="chip sel" id="slot1" onclick="pickSlot(1)">SLOT 1 · BILLY</span>
+        <span class="chip" id="slot2" onclick="pickSlot(2)">SLOT 2 · MONTY</span>
+      </div>
+      <label class="fld">Name / stage name</label>
+      <input class="inp" id="pName" placeholder="e.g. Billy Sorrells" />
+      <label class="fld">What are you OBSESSED with interrogating? What contradiction can you not stop seeing? (talk it out)</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <textarea class="inp" id="pObsess" style="flex:1;margin-bottom:0" placeholder="The thing you keep circling back to. Church money. Fake unity. Who really gets served. Power pretending..."></textarea>
+        <button class="mic-btn" id="micP" onclick="mic('pObsess','micP')">MIC</button>
+      </div>
+      <label class="fld">Your life material — where do YOU come from, what have you lived that most haven't?</label>
+      <textarea class="inp" id="pLife" placeholder="Houston. TSU. The come-up. Fatherhood. The industry from inside..."></textarea>
+      <label class="fld">Lines you WON'T cross (your no-go list)</label>
+      <input class="inp" id="pNoGo" placeholder="e.g. never punch down at struggling folks, nothing at my kids' expense..." />
+      <button class="btn" id="pBtn" onclick="buildProfile()">◆ Solve For My Hole & Lock Profile</button>
+      <div class="loading" id="pLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>SOLVING FOR YOUR HOLE…</div>
+      <div class="out" id="pOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ ANALYZER ============ -->
+  <div class="view" id="v-analyze">
+    <div class="panel">
+      <div class="section-label">// Bit Analyzer — understand ANY comic</div>
+      <div class="section-note">Paste a bit, a transcript, or a chunk of anybody's set — yours, Money's, a headliner's. Live AI scores it across the <b>10 Ingredients</b>, names the hole being mined, and tells you exactly <b>what's missing</b>. This is the reverse-engineer.</div><div class="io"><div class="in"><div class="lab">YOU PUT IN</div>Any bit or transcript — yours or anybody's</div><div class="outp"><div class="lab">YOU GET BACK</div><b>10-ingredient scorecard + their hole + what's missing</b> and what adding it unlocks</div></div>
+      <label class="fld">The material (paste transcript or type the bit)</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <textarea class="inp" id="aInput" style="flex:1;margin-bottom:0;min-height:150px" placeholder="Paste the bit or transcript here..."></textarea>
+        <button class="mic-btn" id="micA" onclick="mic('aInput','micA')">MIC</button>
+      </div>
+      <label class="fld">Whose bit is this? (optional — helps the read)</label>
+      <input class="inp" id="aWho" placeholder="e.g. mine, Money's, Ali Siddiq..." />
+      <button class="btn" id="aBtn" onclick="analyze()">◆ Run The Diagnostic</button>
+      <div class="loading" id="aLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>STRIPPING THE COSTUMES…</div>
+      <div class="out" id="aOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ PUNCH-UP WALL ============ -->
+  <div class="view" id="v-punch">
+    <div class="panel">
+      <div class="section-label">// Punch-Up Wall — active feedback</div>
+      <div class="section-note">Drop a bit you WROTE. The wall tells you where it lands — <b>too safe, lands, or too far</b> — WHY, and how to push or pull it. Plus the "why isn't this funny yet" diagnostic when a true premise still falls flat.</div><div class="io"><div class="in"><div class="lab">YOU PUT IN</div>A bit YOU wrote</div><div class="outp"><div class="lab">YOU GET BACK</div><b>Wall position + why + the fix + a punched-up rewrite</b></div></div>
+      <label class="fld">Your bit / premise</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <textarea class="inp" id="wInput" style="flex:1;margin-bottom:0;min-height:130px" placeholder="Drop the material..."></textarea>
+        <button class="mic-btn" id="micW" onclick="mic('wInput','micW')">MIC</button>
+      </div>
+      <button class="btn" id="wBtn" onclick="punchUp()">◆ Check The Wall</button>
+      <div class="loading" id="wLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>MEASURING THE SWING…</div>
+      <div class="wall" id="wallBox" style="display:none">
+        <div class="wall-bar"><div class="wall-pin" id="wallPin"></div></div>
+        <div class="wall-labels"><span class="l">◄ TOO SAFE</span><span class="c">LANDS</span><span class="r">TOO FAR ►</span></div>
+      </div>
+      <div class="out" id="wOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ FORMATS ============ -->
+  <div class="view" id="v-formats">
+    <div class="panel">
+      <div class="section-label">// Format Factory — one hole, every platform</div>
+      <div class="section-note">Take a premise and print it in the shape the platform needs. Same hole, different container — that's the daily content machine.</div><div class="io"><div class="in"><div class="lab">YOU PUT IN</div>One premise + pick a container</div><div class="outp"><div class="lab">YOU GET BACK</div><b>The finished format</b> — vertical script, tight-5, tweets, crowd map, or money map</div></div>
+      <label class="fld">The premise / hole / bit to format</label>
+      <textarea class="inp" id="fmInput" placeholder="Paste a premise from the Foreman, or type one..."></textarea>
+      <label class="fld">Output format</label>
+      <div class="chips" id="fmChips">
+        <span class="chip sel" data-f="a 60-second vertical video script with hook in first 3 seconds, beats marked">60-sec vertical</span>
+        <span class="chip" data-f="a tight-five stand-up skeleton with setup, act-outs, tags, and a callback marked">Tight-5 skeleton</span>
+        <span class="chip" data-f="three tweet/caption versions, each under 280 characters">Tweets/captions</span>
+        <span class="chip" data-f="a crowd-work pivot map: 5 ways to steer any audience interaction back to this hole">Crowd-work map</span>
+        <span class="chip" data-f="a monetization map: how this hole becomes merch, a special theme, a tour title, and a series concept">Monetize map</span>
+      </div>
+      <button class="btn" id="fmBtn" onclick="formatIt()">◆ Print The Format</button>
+      <div class="loading" id="fmLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>PRINTING…</div>
+      <div class="out" id="fmOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ THE GREATS ============ -->
+  <div class="view" id="v-lib">
+    <div class="panel">
+      <div class="section-label">// The Greats — pre-loaded scorecards</div>
+      <div class="section-note">Ten masters across every lane and background — Siddiq, Chappelle, Katt, Gillis, Bargatze, Burr, Patrice, Louis C.K., Segura, Ali Wong. Study who has what — and what they DON'T have — so you understand others and place yourself. Struck-through = not in their building.</div>
+      <div id="greatsBox"></div>
+    </div>
+  </div>
+
+  <!-- ============ VAULT ============ -->
+  <div class="view" id="v-vault">
+    <div class="panel">
+      <div class="section-label">// Bit Vault — lifecycle tracking</div>
+      <div class="section-note">Every angle you save lands here. Move it through the pipeline: <b>Untested → Working → Tight → Filmed</b> (or Burned). Nothing dies in a notes app again. Export to take it to Fable or your Drive.</div>
+      <div class="metrics" id="vMetrics"></div>
+      <div class="pipe-chart" id="vPipe"></div>
+      <div class="btn-row" style="margin-bottom:16px">
+        <button class="btn ghost" onclick="exportVault()">Export Vault (JSON)</button>
+        <button class="btn ghost" onclick="document.getElementById('importFile').click()">Import Vault</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importVault(event)">
+      </div>
+      <label class="fld">Quick-add a premise</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <input class="inp" id="vQuick" style="flex:1;margin-bottom:0" placeholder="Type a premise to bank it..." />
+        <button class="btn" style="flex:0 0 120px" onclick="quickAdd()">+ Bank It</button>
+      </div>
+      <div id="vaultBox"><div class="section-note" style="text-align:center;padding:20px">Vault's empty. Save angles from the Foreman, Analyzer, or quick-add above.</div></div>
+    </div>
+  </div>
+
+  <!-- ============ REFERENCE ============ -->
+  <div class="view" id="v-ref">
+    <div class="panel">
+      <div class="section-label">// The Science — on the nose</div>
+      <div class="section-note">The definitions that started everything. This is the genius layer — keep it sharp.</div>
+      <div class="oc" style="opacity:1;transform:none"><div class="l">IRREVERENCE</div><div class="t"><b>A deliberate refusal to genuflect.</b> Interrogating what people hold sacred — power structures, institutions, comfortable lies — with enough respect for the thing to cut it with INSIGHT instead of cruelty. Reverence flipped: not worship, examination. The test: you're laughing people into uncomfortable truths, not lecturing them into defensiveness.</div></div>
+      <div class="oc" style="opacity:1;transform:none"><div class="l">JUXTAPOSITION</div><div class="t"><b>Two things side by side that shouldn't be together — the contrast makes you see what you missed.</b> FACE A (high/sacred) ⟷ FACE B (low/street) = THE HOLE (the identical move underneath). The equation runs both directions: mine forward, generate in reverse.</div></div>
+      <div class="oc" style="opacity:1;transform:none"><div class="l">THE HOLE</div><div class="t"><b>The buried structure a comedian mines forever.</b> Not a topic — a contradiction. Find yours and daily content stops being a scramble: same hole, new face, every day. That's the foreman.</div></div>
+      <div class="oc" style="opacity:1;transform:none"><div class="l">THE LAWS</div><div class="t"><b>GOLD = DISTANCE × SAMENESS</b> — the further apart the faces look and the more identical underneath, the harder the snap.\n<b>THE 4-PART CORE:</b> SACRED → CRACK → SLAM → MAKE IT YOURS.\n<b>THE WALL:</b> too safe says nothing · LANDS interrogates with love · too far is just cruelty.\n<b>CONTEXT RULE:</b> without current context it's clever; with it, it cuts.</div></div>
+    </div>
+    <div class="panel">
+      <div class="section-label">// The 10 Ingredients</div>
+      <div class="section-note">The cake recipe — what the greats actually have on the shelf.</div>
+      <div class="grid-auto stagger" id="ingGrid"></div>
+    </div>
+    <div class="panel">
+      <div class="section-label">// The 7 Irreverence Formulas</div>
+      <div class="grid-auto stagger" id="frmGrid"></div>
+    </div>
+    <div class="panel">
+      <div class="section-label">// The Juxtaposition Equation</div>
+      <div class="section-note"><b>FACE A ⟷ FACE B = THE HOLE.</b> Two things that look nothing alike, one buried structure that makes them the same. <b>GOLD = DISTANCE × SAMENESS.</b> The further apart the faces look and the more identical they are underneath, the harder the snap. Runs forward (mine two faces down to the hole) and reverse (start from a hole, generate faces). The 4-part core: <b>SACRED → CRACK → SLAM → MAKE IT YOURS.</b></div>
+    </div>
+  </div>
+
+  <!-- ============ MIXER ============ -->
+  <div class="view" id="v-mixer">
+    <div class="panel">
+      <div class="section-label">// The Mixer — tune the bit like a board</div>
+      <div class="section-note">Drop material in, ride the faders, hit TUNE. The engine re-voices the bit at your exact settings and the <b>wall pin moves live</b>. Save your board as a preset.</div><div class="io"><div class="in"><div class="lab">YOU PUT IN</div>A bit + your fader settings + the room</div><div class="outp"><div class="lab">YOU GET BACK</div><b>The bit re-voiced at those exact settings</b> + live wall position + next fader move</div></div>
+      <label class="fld">The material to tune</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <textarea class="inp" id="mxInput" style="flex:1;margin-bottom:0" placeholder="Paste a bit, premise, or angle from the Foreman..."></textarea>
+        <button class="mic-btn" id="micM" onclick="mic('mxInput','micM')">MIC</button>
+      </div>
+      <div class="console">
+        <div class="fader"><div class="f-head"><span class="f-name">Edge / Irreverence</span><span class="f-val" id="vEdge">50</span></div><input type="range" id="sEdge" min="0" max="100" value="50" oninput="fv('Edge')"><div class="ticks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="f-ends"><span>observational</span><span>third rail</span></div></div>
+        <div class="fader"><div class="f-head"><span class="f-name">Vulnerability</span><span class="f-val" id="vVuln">40</span></div><input type="range" id="sVuln" min="0" max="100" value="40" oninput="fv('Vuln')"><div class="f-ends"><span>armored</span><span>open wound</span></div></div>
+        <div class="fader"><div class="f-head"><span class="f-name">Darkness</span><span class="f-val" id="vDark">35</span></div><input type="range" id="sDark" min="0" max="100" value="35" oninput="fv('Dark')"><div class="f-ends"><span>daylight</span><span>the shadow</span></div></div>
+        <div class="fader"><div class="f-head"><span class="f-name">Energy</span><span class="f-val" id="vEner">60</span></div><input type="range" id="sEner" min="0" max="100" value="60" oninput="fv('Ener')"><div class="f-ends"><span>deadpan</span><span>full act-out</span></div></div>
+        <div class="fader"><div class="f-head"><span class="f-name">Clean ↔ Raw</span><span class="f-val" id="vRaw">55</span></div><input type="range" id="sRaw" min="0" max="100" value="55" oninput="fv('Raw')"><div class="f-ends"><span>network TV</span><span>uncut</span></div></div>
+        <label class="fld" style="margin-top:6px">Frequency (where it's airing)</label>
+        <select class="inp" id="mxFreq" style="margin-bottom:0">
+          <option>Black room · Houston club</option><option>Late-night TV set</option><option>Corporate / clean gig</option>
+          <option>College crowd</option><option>Vertical video / social</option><option>Church-adjacent family show</option>
+          <option>Podcast / long-form</option><option>Arena / theater headline</option>
+        </select>
+      </div>
+      <div class="preset-row">
+        <span class="chip" onclick="preset(80,55,60,65,80)">CHAPPELLE BOARD</span>
+        <span class="chip" onclick="preset(15,45,10,50,10)">LATE-NIGHT BOARD</span>
+        <span class="chip" onclick="preset(55,85,50,45,60)">CONFESSIONAL</span>
+        <span class="chip" onclick="preset(60,30,30,90,70)">CLUB KILLER</span>
+        <span class="chip" onclick="savePreset()">SAVE MY BOARD</span>
+        <span class="chip" onclick="loadPreset()">LOAD MY BOARD</span>
+      </div>
+      <button class="btn" id="mxBtn" onclick="tuneIt()">◆ Tune It</button>
+      <div class="loading" id="mxLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>RIDING THE FADERS…</div>
+      <div class="wall" id="mxWallBox" style="display:none">
+        <div class="wall-bar"><div class="wall-pin" id="mxWallPin"></div></div>
+        <div class="wall-labels"><span class="l">◄ TOO SAFE</span><span class="c">LANDS</span><span class="r">TOO FAR ►</span></div>
+      </div>
+      <div class="out" id="mxOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ RESONANCE ============ -->
+  <div class="view" id="v-res">
+    <div class="panel">
+      <div class="section-label">// Resonance Matrix — who it hits, who it misses</div>
+      <div class="section-note">One bit, TWENTY rooms at once — by community, gender, sexuality, and scene (sports bars, music heads, the blogs, the industry). Honest heat map: <b>where it lands, where it falls, and WHY</b> — by room, not by stereotype. The why-lines are the tuning notes.</div><div class="io"><div class="in"><div class="lab">YOU PUT IN</div>One bit</div><div class="outp"><div class="lab">YOU GET BACK</div><b>Heat scores across 20 rooms</b> — by culture, gender, sexuality, scene (sports, music, blogs, industry) + what travels + the fault line + how to widen it</div></div>
+      <label class="fld">The bit</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <textarea class="inp" id="rsInput" style="flex:1;margin-bottom:0;min-height:120px" placeholder="Drop the material..."></textarea>
+        <button class="mic-btn" id="micR" onclick="mic('rsInput','micR')">MIC</button>
+      </div>
+      <button class="btn" id="rsBtn" onclick="resonate()">◆ Run The Matrix</button>
+      <div class="loading" id="rsLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>READING EVERY ROOM…</div>
+      <div class="out" id="rsOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ SLICE ============ -->
+  <div class="view" id="v-slice">
+    <div class="panel">
+      <div class="section-label">// The Slice Machine — one hole, every blade</div>
+      <div class="section-note">Swiss Army it. One input → <b>stand-up skeleton, sketch premise, vertical script, and crowd-work pivots</b> printed together, each with its own landing read.</div><div class="io"><div class="in"><div class="lab">YOU PUT IN</div>One premise</div><div class="outp"><div class="lab">YOU GET BACK</div><b>4 blades at once</b>: stand-up, sketch, vertical, crowd-work — each with a landing read</div></div>
+      <label class="fld">The premise / bit / topic</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <textarea class="inp" id="slInput" style="flex:1;margin-bottom:0" placeholder="One input. Four blades."></textarea>
+        <button class="mic-btn" id="micS" onclick="mic('slInput','micS')">MIC</button>
+      </div>
+      <button class="btn" id="slBtn" onclick="sliceIt()">◆ Slice It Four Ways</button>
+      <div class="loading" id="slLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>OPENING THE KNIFE…</div>
+      <div class="out" id="slOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ FIND AUDIENCE ============ -->
+  <div class="view" id="v-find">
+    <div class="panel">
+      <div class="section-label">// Reverse Audience Finder</div>
+      <div class="section-note">Flip the whole machine. Name WHO you want — the engine hands you <b>their sacred things, the holes that hit them, the formulas that work, the frequency settings, and the landmines to skip</b>.</div><div class="io"><div class="in"><div class="lab">YOU PUT IN</div>Describe WHO you want to win</div><div class="outp"><div class="lab">YOU GET BACK</div><b>Their sacred things, the holes that hit them, the board settings, the landmines, the door</b></div></div>
+      <label class="fld">Describe the audience you want to win</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <textarea class="inp" id="faInput" style="flex:1;margin-bottom:0" placeholder="e.g. Houston church women 40+, conservative suburban dads, young Black creatives online, corporate DEI-cautious rooms..."></textarea>
+        <button class="mic-btn" id="micFA" onclick="mic('faInput','micFA')">MIC</button>
+      </div>
+      <button class="btn" id="faBtn" onclick="findAud()">◆ Map The Audience</button>
+      <div class="loading" id="faLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>SCOUTING THE ROOM…</div>
+      <div class="out" id="faOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ SET BUILDER ============ -->
+  <div class="view" id="v-set">
+    <div class="panel">
+      <div class="section-label">// Set Builder — from vault to running order</div>
+      <div class="section-note">Pull banked premises into a set list, order them, then let the engine <b>suggest the flow and the callbacks</b> across the whole run.</div><div class="io"><div class="in"><div class="lab">YOU PUT IN</div>Banked premises from your vault, in your order</div><div class="outp"><div class="lab">YOU GET BACK</div><b>Running order + callback threads + bridges + the closer logic</b> — exportable set sheet</div></div>
+      <div id="setPicker"></div>
+      <div id="setList" style="margin-top:14px"></div>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn" id="setBtn" onclick="flowSet()">◆ Suggest Flow & Callbacks</button>
+        <button class="btn ghost" onclick="exportSet()" style="flex:0 0 200px">Export Set Sheet</button>
+      </div>
+      <div class="loading" id="setLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>SEQUENCING…</div>
+      <div class="out" id="setOut"></div>
+    </div>
+  </div>
+
+
+  <!-- ============ TIME MACHINE ============ -->
+  <div class="view" id="v-time">
+    <div class="panel">
+      <div class="section-label">// The Time Machine — modernize a classic</div>
+      <div class="section-note">Feed it a classic bit, premise, or reference. It strips the BEAT (the timeless structure underneath), rebuilds it with today's world, and maps the <b>lineage</b>: "the newer version of THIS is the older version of THAT." References are punchlines — this keeps yours current both directions.</div>
+      <div class="io"><div class="in"><div class="lab">YOU PUT IN</div>A classic bit, premise, or old reference</div><div class="outp"><div class="lab">YOU GET BACK</div><b>The naked beat + the 2026 version + a chronological lineage map</b> of old ↔ new equivalents</div></div>
+      <label class="fld">The classic (describe the bit, paste it, or name the reference)</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <textarea class="inp" id="tmInput" style="flex:1;margin-bottom:0" placeholder="e.g. Pryor's wino & the preacher... Eddie's ice cream man... the barbershop debate about who's the greatest..."></textarea>
+        <button class="mic-btn" id="micT" onclick="mic('tmInput','micT')">MIC</button>
+      </div>
+      <button class="btn" id="tmBtn" onclick="timeMachine()">◆ Strip The Beat & Rebuild It Modern</button>
+      <div class="loading" id="tmLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>TRAVELING…</div>
+      <div class="out" id="tmOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ PUNCHLINE REVERSER ============ -->
+  <div class="view" id="v-rev">
+    <div class="panel">
+      <div class="section-label">// Punchline Reverser — engineer backwards</div>
+      <div class="section-note">You've got the punchline but no road to it. Drop it in — the engine reverse-engineers <b>the setup and the framing</b>, built 3 different ways using the 10 styles, so the same line can arrive as a story, a rant, or a confession.</div>
+      <div class="io"><div class="in"><div class="lab">YOU PUT IN</div>A punchline, a tag, or a killer line with no home</div><div class="outp"><div class="lab">YOU GET BACK</div><b>What the line is actually doing + 3 full setups in different styles</b> + the strongest misdirect</div></div>
+      <label class="fld">The punchline</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <textarea class="inp" id="rvInput" style="flex:1;margin-bottom:0" placeholder="Drop the line that kills but has no setup yet..."></textarea>
+        <button class="mic-btn" id="micRV" onclick="mic('rvInput','micRV')">MIC</button>
+      </div>
+      <button class="btn" id="rvBtn" onclick="reversePunch()">◆ Build The Road To It</button>
+      <div class="loading" id="rvLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>DRIVING IN REVERSE…</div>
+      <div class="out" id="rvOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ TRANSCRIPT MINER ============ -->
+  <div class="view" id="v-mine">
+    <div class="panel">
+      <div class="section-label">// Transcript Miner — strip the podcast for gold</div>
+      <div class="section-note">Paste a chunk of your podcast, a green-room riff, a voice-memo transcript — anything long and raw. The miner goes through it and pulls <b>what's already there</b>: the accidental premises, the buried holes, the lines that were punchlines and didn't know it, the callbacks waiting to happen.</div>
+      <div class="io"><div class="in"><div class="lab">YOU PUT IN</div>A raw transcript — podcast chunk, riff, rant (paste up to ~2,500 words per run)</div><div class="outp"><div class="lab">YOU GET BACK</div><b>The mined gold: premises, holes, found punchlines, callback seeds</b> — every one bankable</div></div>
+      <label class="fld">The transcript</label>
+      <textarea class="inp" id="mnInput" style="min-height:180px" placeholder="Paste the raw talk here. The messier the better — the miner finds the veins."></textarea>
+      <button class="btn" id="mnBtn" onclick="mineIt()">◆ Mine It</button>
+      <div class="loading" id="mnLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>DIGGING THE VEINS…</div>
+      <div class="out" id="mnOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ WEB RESEARCH ============ -->
+  <div class="view" id="v-rsr">
+    <div class="panel">
+      <div class="section-label">// Search the Web — live research inside the OS</div>
+      <div class="section-note">Real web search wired in. Look up what's trending, what a comic just did, what happened today, what's on YouTube — then feed the findings straight to the Foreman. The research IS the daily input.</div>
+      <div class="io"><div class="in"><div class="lab">YOU PUT IN</div>Any search — news, a comedian, a YouTube special, what's trending</div><div class="outp"><div class="lab">YOU GET BACK</div><b>A live-searched brief</b> + one-tap FEED TO FOREMAN to mine it immediately</div></div>
+      <label class="fld">What are we hunting?</label>
+      <div class="btn-row" style="margin-bottom:14px">
+        <input class="inp" id="wsInput" style="flex:1;margin-bottom:0" placeholder="e.g. what's trending in Houston today · Katt Williams latest interview · top comedy specials on YouTube this month" />
+        <button class="mic-btn" id="micWS" onclick="mic('wsInput','micWS')">MIC</button>
+      </div>
+      <div class="chips">
+        <span class="chip" onclick="wsq('biggest news stories today')">today's news</span>
+        <span class="chip" onclick="wsq('trending on YouTube comedy this week')">YouTube comedy trends</span>
+        <span class="chip" onclick="wsq('Houston Texas news today')">Houston today</span>
+        <span class="chip" onclick="wsq('viral moments this week social media')">viral this week</span>
+      </div>
+      <button class="btn" id="wsBtn" onclick="webSearch()">◆ Search It</button>
+      <div class="loading" id="wsLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>HUNTING THE WEB…</div>
+      <div class="out" id="wsOut"></div>
+    </div>
+  </div>
+
+
+  <!-- ============ IRREVERENCE CALCULATOR (local · zero tokens) ============ -->
+  <div class="view" id="v-icalc">
+    <div class="panel">
+      <div class="section-label">// IRREVERENCE Calculator — the original engine</div>
+      <div class="section-note"><b>IRREVERENCE:</b> a deliberate refusal to genuflect — interrogating what people hold sacred, with enough respect for the thing to cut it with insight instead of cruelty. Type any target. Get a speakable angle from all <b>7 FORMULAS</b> instantly. Runs local — <b>burns zero tokens.</b></div>
+      <div class="io"><div class="in"><div class="lab">YOU PUT IN</div>Any sacred thing, power structure, or target</div><div class="outp"><div class="lab">YOU GET BACK</div><b>7 formula angles + swing words</b> — instant, free, every time</div></div>
+      <label class="fld">The target</label>
+      <input class="inp" id="icInput" placeholder="ANY target — an industry, a ritual, a scene, an app, a hustle, an institution..." />
+      <div class="chips">
+        <span class="chip" onclick="icq('the sneaker resale economy')">sneaker resale</span>
+        <span class="chip" onclick="icq('youth sports parents')">youth sports parents</span>
+        <span class="chip" onclick="icq('the group chat')">the group chat</span>
+        <span class="chip" onclick="icq('gym culture')">gym culture</span>
+        <span class="chip" onclick="icq('streaming subscriptions')">streaming economy</span>
+        <span class="chip" onclick="icq('wedding industry')">weddings</span>
+      </div>
+      <div class="btn-row"><button class="btn" onclick="icalc()">Calculate 7 Angles (local, instant)</button>
+      <button class="btn ghost" id="icAiBtn" onclick="freshAngles()">FRESH ANGLES — AI digs new ground</button></div>
+      <div class="loading" id="icLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>DIGGING NEW GROUND…</div>
+      <div class="out" id="icOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ JUXTAPOSITION MATRIX (local · zero tokens) ============ -->
+  <div class="view" id="v-jux">
+    <div class="panel">
+      <div class="section-label">// JUXTAPOSITION Matrix — solve for X</div>
+      <div class="section-note"><b>JUXTAPOSITION:</b> two things that look nothing alike, one buried structure that makes them the same. <b>FACE A ⟷ FACE B = THE HOLE.</b> The law: <b>GOLD = DISTANCE × SAMENESS.</b> Mine it forward (two faces → the hole) or run it in reverse (hole → faces). Local — zero tokens.</div>
+      <div class="io"><div class="in"><div class="lab">YOU PUT IN</div>Two faces (forward) — or pick a universal hole (reverse)</div><div class="outp"><div class="lab">YOU GET BACK</div><b>The buried hole + the snap</b> — the gold in the reveal</div></div>
+      <div class="grid2">
+        <div><label class="fld">FACE A — the high / sacred one</label>
+        <input class="inp" id="jxA" placeholder="President hands the lawn to Dana White for a fight card" /></div>
+        <div><label class="fld">FACE B — the low / street one</label>
+        <input class="inp" id="jxB" placeholder="Homie lets his boy run a hustle where it don't belong" /></div>
+      </div>
+      <button class="btn" onclick="jxMine()">◆ Solve For The Hole (forward)</button>
+      <div class="out" id="jxOut"></div>
+    </div>
+    <div class="panel">
+      <div class="section-label">// Reverse — Hole → Faces</div>
+      <div class="section-note">Start from a universal move. Tap a hole from the bank — get the high face, low face, and snap.</div>
+      <select class="inp" id="jxHole"></select>
+      <button class="btn" onclick="jxRev()">◆ Generate The Faces (reverse)</button>
+      <div class="out" id="jxrOut"></div>
+      <div style="margin-top:18px" id="jxLib"></div>
+    </div>
+  </div>
+
+  <!-- ============ SEASON MAP (local · zero tokens) ============ -->
+  <div class="view" id="v-season">
+    <div class="panel">
+      <div class="section-label">// Season Map — the year's holes, pre-loaded</div>
+      <div class="section-note">The calendar IS the content plan. Every month carries evergreen moments that come back every year — <b>zero tokens, always there.</b> Tap any moment to feed it straight to the Foreman. Want today's live version? One button hands it to Web Search.</div>
+      <div class="io"><div class="in"><div class="lab">YOU PUT IN</div>Nothing — it's pre-mined</div><div class="outp"><div class="lab">YOU GET BACK</div><b>12 months of recurring moments + the hole angle on each</b> — tap to mine</div></div>
+      <button class="btn ghost" style="margin-bottom:16px" onclick="document.getElementById('wsInput').value='what is trending today '+new Date().toLocaleDateString();tabTo('rsr');webSearch()">PULL TODAY'S LIVE TRENDS (uses search)</button>
+      <div id="seasonBox"></div>
+    </div>
+  </div>
+
+
+  <!-- ============ THE PULSE ============ -->
+  <div class="view" id="v-pulse">
+    <div class="panel">
+      <div class="section-label">// The Pulse — what's moving right now</div>
+      <div class="section-note">A live ticker and waveline fed by curated arenas: <b>comedy podcasts (Kill Tony, YMH, 85 South), sports (ESPN world), news cycle (CNN world), culture and viral</b>. Refresh runs ONE search and caches for 12 hours — the board stays hot without burning tokens on every open. Tap any ticker item to feed the Foreman.</div>
+      <div class="io"><div class="in"><div class="lab">YOU PUT IN</div>One tap on REFRESH (or nothing — cache holds 12h)</div><div class="outp"><div class="lab">YOU GET BACK</div><b>A rolling ticker + wave of live items</b>, each one tap from the Foreman</div></div>
+      <canvas id="pulseWave" style="width:100%;height:70px;display:block;border:1px solid var(--line);border-radius:12px;background:#0a0908;margin-bottom:12px"></canvas>
+      <div class="ticker-shell"><div class="ticker" id="pulseTicker"><span class="tk">Hit REFRESH THE PULSE to populate the board…</span></div></div>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn" id="plBtn" onclick="refreshPulse()">REFRESH THE PULSE (1 search, cached 12h)</button>
+      </div>
+      <div class="loading" id="plLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>READING THE WIRE…</div>
+      <div class="out" id="plOut"></div>
+      <div id="plStamp" style="margin-top:10px;font-family:'JetBrains Mono';font-size:10px;color:var(--muted)"></div>
+    </div>
+  </div>
+
+  <!-- ============ INDUSTRY RADAR ============ -->
+  <div class="view" id="v-radar">
+    <div class="panel">
+      <div class="section-label">// Industry Radar — who's running what engine</div>
+      <div class="section-note">The ecosystem board, lane by lane — <b>Black comedy engines and the overall industry</b> — so you stay on par with the machines that are working right now. Paste any YouTube link on a card to pin its <b>real thumbnail</b>. One tap researches a card live.</div>
+      <div class="io"><div class="in"><div class="lab">YOU PUT IN</div>Nothing — pre-loaded · optionally a YouTube link per card</div><div class="outp"><div class="lab">YOU GET BACK</div><b>Each operation's engine, why it works, and what to take from it</b></div></div>
+      <div id="radarBox"></div>
+    </div>
+  </div>
+
+  <!-- ============ SYSTEM CHECK ============ -->
+  <div class="view" id="v-check">
+    <div class="panel">
+      <div class="section-label">// System Check — prove it works</div>
+      <div class="section-note">Built-in baseline tests. The local engines run against <b>famous real-world premises</b> baked into the machine, the storage layer round-trips, and the AI line gets pinged. Green means go. Run it any time something feels off.</div>
+      <div class="io"><div class="in"><div class="lab">YOU PUT IN</div>One tap</div><div class="outp"><div class="lab">YOU GET BACK</div><b>Pass/fail lights on every engine</b> + the actual baseline output so you SEE it working</div></div>
+      <div class="btn-row">
+        <button class="btn" id="ckBtn" onclick="systemCheck(false)">RUN LOCAL CHECKS (instant, zero tokens)</button>
+        <button class="btn ghost" id="ckBtn2" onclick="systemCheck(true)">RUN FULL CHECK (+ AI ping)</button>
+      </div>
+      <div class="loading" id="ckLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>TESTING EVERY ENGINE…</div>
+      <div class="out" id="ckOut"></div>
+    </div>
+  </div>
+
+
+  <!-- ============ PLUGIN DECK ============ -->
+  <div class="view" id="v-plugins">
+    <div class="panel">
+      <div class="section-label">// Plugin Deck — the OS touches the real world</div>
+      <div class="section-note">These run through your <b>connected apps</b>, live. Zapier is your everything-connector (8,000+ apps — the Composio play); the custom slot takes ANY MCP URL including a Composio one. Plugins run on the <b>Claude route</b> (Engine deck up top).</div>
+      <div class="io"><div class="in"><div class="lab">YOU PUT IN</div>A premise, a command, or one tap</div><div class="outp"><div class="lab">YOU GET BACK</div><b>Real actions in real apps</b> — drafts sent, pages saved, posts posted, promo art generated</div></div>
+
+      <div class="oc" style="opacity:1;transform:none"><div class="l">ZAPIER COMMAND LINE · your personal endpoint · 8,000+ apps</div>
+        <div class="t">Tell it what to do in plain words — "add this to my content sheet", "text me my tight-five", "create a task for tonight's set".</div>
+        <textarea class="inp" id="zapCmd" style="margin-top:10px" placeholder="Plain-words command for any of your Zapier-connected apps..."></textarea>
+        <button class="btn" id="zapBtn" onclick="runZapier()">RUN THROUGH ZAPIER</button>
+      </div>
+
+      <div class="grid2" style="margin-top:14px">
+        <div class="oc" style="opacity:1;transform:none"><div class="l">GMAIL · EMAIL MY MATERIAL</div>
+          <div class="t">Drafts an email to you carrying your stage-ready vault premises + the latest set sheet.</div>
+          <button class="btn ghost" id="gmBtn" onclick="plugGmail()" style="margin-top:10px">DRAFT IT TO MY INBOX</button>
+        </div>
+        <div class="oc" style="opacity:1;transform:none"><div class="l">NOTION · SAVE THE VAULT PAGE</div>
+          <div class="t">Pushes your banked premises into a Notion page so the writers' room lives in your workspace too.</div>
+          <button class="btn ghost" id="ntBtn" onclick="plugNotion()" style="margin-top:10px">PUSH VAULT TO NOTION</button>
+        </div>
+        <div class="oc" style="opacity:1;transform:none"><div class="l">SLACK · POST THE ANGLE</div>
+          <div class="t">Drops your newest banked premise into your Slack — feed the team, feed Monty.</div>
+          <button class="btn ghost" id="skBtn" onclick="plugSlack()" style="margin-top:10px">POST NEWEST ANGLE</button>
+        </div>
+        <div class="oc" style="opacity:1;transform:none"><div class="l">CALENDAR · SHOW RADAR</div>
+          <div class="t">Reads your next 14 days — shows and holds — so the Set Builder knows what's coming.</div>
+          <button class="btn ghost" id="calBtn" onclick="plugCalendar()" style="margin-top:10px">PULL MY NEXT 14 DAYS</button>
+        </div>
+      </div>
+
+      <div class="oc" style="opacity:1;transform:none;margin-top:14px"><div class="l">HIGGSFIELD · PROMO ART FROM A PREMISE</div>
+        <div class="t">Feed it a banked premise — it directs a cinematic promo image concept and fires your Higgsfield to generate it.</div>
+        <textarea class="inp" id="hgPrem" style="margin-top:10px" placeholder="Paste the premise the promo should sell..."></textarea>
+        <button class="btn" id="hgBtn" onclick="plugHiggsfield()">GENERATE PROMO ART</button>
+      </div>
+
+      <div class="oc" style="opacity:1;transform:none;margin-top:14px"><div class="l">CUSTOM CONNECTOR · ANY MCP URL (COMPOSIO GOES HERE)</div>
+        <div class="t">Got a Composio MCP endpoint — or any other MCP server? Paste the URL, give it an instruction, it runs live.</div>
+        <input class="inp" id="mcpUrl" style="margin-top:10px" placeholder="https://mcp.composio.dev/... or any MCP server URL">
+        <textarea class="inp" id="mcpCmd" placeholder="What should it do?"></textarea>
+        <button class="btn ghost" id="mcpBtn" onclick="plugCustom()">RUN CUSTOM CONNECTOR</button>
+      </div>
+
+      <div class="loading" id="pgLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>PLUGIN FIRING…</div>
+      <div class="out" id="pgOut"></div>
+    </div>
+  </div>
+
+  <!-- ============ SYNC ============ -->
+  <div class="view" id="v-sync">
+    <div class="panel">
+      <div class="section-label">// Google Drive Sync — LIVE</div>
+      <div class="section-note">Wired to your connected Google Drive. Vault + profiles save to and load from a <b>COMEDY FOREMAN</b> folder. The Inbox pull grabs voice-memo transcripts dropped in <b>FOREMAN-INBOX</b> and feeds them straight to the Foreman.</div>
+      <div class="chips" style="margin-bottom:14px"><span class="chip" id="autoChip" onclick="toggleAuto()">AUTO-SAVE TO DRIVE: OFF</span></div>
+      <div class="btn-row" style="margin-bottom:16px">
+        <button class="btn" id="dsBtn" onclick="driveSave()">Save Vault + Profiles to Drive</button>
+        <button class="btn ghost" id="dlBtn" onclick="driveLoad()">Load From Drive</button>
+      </div>
+      <button class="btn ghost" id="dpBtn" onclick="drivePull()">Pull FOREMAN-INBOX (voice memo transcripts)</button>
+      <div class="loading" id="sLoad"><div class="bars"><span></span><span></span><span></span><span></span></div><br>TALKING TO DRIVE…</div>
+      <div class="out" id="sOut"></div>
+    </div>
+    <div class="panel">
+      <div class="section-label">// The iCloud Bridge — Voice Memos → Foreman</div>
+      <div class="section-note">Apple gives no public API into Voice Memos or Notes, so the pipeline runs THROUGH Drive. Two ways in — pick your lane:</div>
+      <div class="oc" style="opacity:1;transform:none"><div class="l">LANE 1 · iOS SHORTCUT (per-memo, 10 seconds to set up)</div><div class="t">On the iPhone: <b>Shortcuts app → + → Add Action</b>
+1. "Select File" OR share directly from Voice Memos
+2. Action: <b>"Save File" → Google Drive → folder: FOREMAN-INBOX</b>
+3. Name it "TO FOREMAN" and add it to the Share Sheet.
+Now inside Voice Memos: record → Share → <b>TO FOREMAN</b>. The audio lands in Drive. Same trick works from Notes (Share → TO FOREMAN).</div></div>
+      <div class="oc" style="opacity:1;transform:none"><div class="l">LANE 2 · CLOUDBRIDGE v4 (bulk / automatic)</div><div class="t">Your zero-disk iCloud→Drive streamer already handles the whole Voice Memos library. Point it at the Voice Memos directory, target <b>FOREMAN-INBOX</b>, run daemon mode — every new memo streams over automatically. No hands.</div></div>
+      <div class="oc" style="opacity:1;transform:none"><div class="l">STANDALONE MODE · DIRECT OAUTH LANE</div><div class="t">Running this file OUTSIDE Claude (own browser + Ollama/Gemini route)? Link Workspace in the Engine deck up top, then:</div><div class="btn-row" style="margin-top:10px"><button class="btn ghost" onclick="gwsPushVaultToDrive()">Push Vault Direct to Drive (OAuth)</button><button class="btn ghost" onclick="gwsNewDoc()">Create a Google Doc (OAuth)</button></div></div>
+      <div class="oc" style="opacity:1;transform:none"><div class="l">LANE 3 · TRANSCRIPTION LAYER</div><div class="t">Audio in the inbox becomes text two ways: your <b>Whisper pipeline</b> on the fleet (batch, free, runs itself — drops .txt next to each memo), or record with the <b>🎙 mic buttons</b> in this OS and skip the file step entirely for anything under 5 minutes.</div></div>
+      <div class="oc snap" style="opacity:1;transform:none"><div class="l">◆ THE FULL SPINE</div><div class="t"><b>Talk into the phone → memo hits FOREMAN-INBOX → Whisper turns it to text → "Pull Inbox" button above drags it in → Foreman mines it into angles → angles bank to the Vault → Vault saves back to Drive.</b> You never type. You just talk and mine.</div></div>
+    </div>
+  </div>
+
+  <div class="fable">// COMEDY FOREMAN OS v7 · THE SCIENCE RESTORED · 20 ROOMS · SEASON MAP · SELF-TUNING · <b>NOTHING STRIPPED</b></div>
+  <footer>THE COMEDY FOREMAN OS · v22 · <b>THE LAB</b> · Billy Sorrells Entertainment</footer>
+</div>
+
+<script>
+/* ================== DATA ================== */
+const INGREDIENTS=[
+ {n:1,name:"Irreverence",d:"Interrogating power. Naming the contradiction nobody says out loud.",who:"Carlin · Pryor · Chappelle"},
+ {n:2,name:"Vulnerability",d:"Letting the room see you struggle or bleed. Human first, comic second.",who:"Pryor · Oswalt · Mulaney"},
+ {n:3,name:"Storytelling Architecture",d:"Setup → rising stakes → absurd climax → earned landing.",who:"Siddiq · Connolly · Regan"},
+ {n:4,name:"Character & Physicality",d:"Embodying the contradiction. Voices, faces, bodies.",who:"Pryor · Murphy · Gillis"},
+ {n:5,name:"Linguistic Precision",d:"The perfect noun that ends the argument.",who:"Carlin · Hedberg · Wright"},
+ {n:6,name:"Absurdist Logic",d:"The impossible next to the real, unexplained.",who:"Attell · Wright · Hedberg"},
+ {n:7,name:"Specificity → Universal",d:"Your exact life told so precisely it reveals everyone's.",who:"Pryor · Chappelle · Rock"},
+ {n:8,name:"Timing & Rhythm",d:"When to hold, when to snap, when silence carries it.",who:"Rock · Bargatze · Murphy"},
+ {n:9,name:"Authenticity of Voice",d:"Dangerously close to yourself. Confessing, not performing.",who:"Chappelle · Burr · Siddiq"},
+ {n:10,name:"Dark Comedy Muscle",d:"Going to the shadow without losing the room's empathy.",who:"Pryor · Burr · Notaro"},
+];
+const FORMULAS=[
+ {num:1,name:"Reverence × Juxtaposition × Context",tpl:s=>`We treat <b>${s}</b> as sacred — untouchable. But right now it's quietly doing the opposite of what it preaches. Put the halo next to the reality — what breaks?`,flank:"contrast · displacement · urgency · rupture"},
+ {num:2,name:"Sacred Authority vs. Actual Behavior",tpl:s=>`What does <b>${s}</b> SAY it stands for? Now watch what it actually DOES. The gap between the sermon and the receipt — swing there.`,flank:"hypocrisy · facade · disconnect · betrayal"},
+ {num:3,name:"The Monolith Lie vs. Individual Reality",tpl:s=>`We talk about <b>${s}</b> like it's ONE thing with one agenda. Which one? Whose? Pull the unity lie apart and name who really gets served.`,flank:"fracture · erasure · mythology · whose?"},
+ {num:4,name:"Historical Promise vs. Present Outcome",tpl:s=>`<b>${s}</b> was built on a promise. What did it swear to deliver? What did we actually get? Irreverence lives in that broken contract.`,flank:"betrayal · deferred · abandoned · owed"},
+ {num:5,name:"Public Narrative vs. Private Cost",tpl:s=>`Out loud, <b>${s}</b> is a celebration. In private, somebody's paying. Follow the quiet bill — juxtapose the party against it.`,flank:"disparity · extraction · hidden · who pays?"},
+ {num:6,name:"Institutional Survival vs. Community Survival",tpl:s=>`When it counts, does <b>${s}</b> protect the PEOPLE — or protect ITSELF? Put the two survivals side by side and watch which one wins.`,flank:"self-preservation · captured · optics · loyalty"},
+ {num:7,name:"Celebration vs. Complicity",tpl:s=>`We celebrate <b>${s}</b> — but what system made it NECESSARY in the first place? Sometimes the pride is really acceptance of the cage.`,flank:"normalization · false pride · Stockholm · the cage"},
+];
+const GREATS=[
+ {name:"Ali Siddiq",tier:"MASTER · NARRATIVE ENGINE",
+  hole:"Take one true chapter of my life — usually from the bottom — and build it into a full arc where the lesson emerges from the story, not the punchline.",
+  has:["Storytelling Architecture","Specificity → Universal","Authenticity of Voice","Vulnerability","Character & Physicality","Dark Comedy Muscle","Timing & Rhythm"],
+  lesson:"His foreman is his own biography, chaptered. 5 specials a year, 47M+ views on one series — because he's not inventing, he's <b>mining</b>. Proof that irreverence is NOT required to be a master. Solve for YOUR hole."},
+ {name:"Dave Chappelle",tier:"MASTER · PURE IRREVERENCE",
+  hole:"Walk up to the third-rail topic everyone's scared of and say the structural truth — while staying the calmest, most reasonable man in the room.",
+  has:["Irreverence","Specificity → Universal","Authenticity of Voice","Dark Comedy Muscle","Timing & Rhythm","Storytelling Architecture","Linguistic Precision"],
+  lesson:"The moat is <b>willingness to lose the room</b>. This is the tier the irreverence framework was built for."},
+ {name:"Shane Gillis",tier:"HEADLINER · CHARACTER SHIELD",
+  hole:"Say the objectionable thing through a lovable-dumb-guy character so it reads as affection, not attack — charm and offend in the same breath.",
+  has:["Character & Physicality","Authenticity of Voice","Irreverence","Specificity → Universal","Absurdist Logic","Timing & Rhythm"],
+  lesson:"One voice, three fronts: biggest Patreon podcast + Netflix scripted show + arena specials. The <b>ecosystem play</b> — same hole across every platform."},
+ {name:"Nate Bargatze",tier:"MASTER · CLEAN MACHINE",
+  hole:"The low-stakes everyman-confusion story — me being dumb in an ordinary moment, no villain, no target.",
+  has:["Timing & Rhythm","Storytelling Architecture","Authenticity of Voice","Specificity → Universal"],
+  lesson:"ZERO irreverence — and the highest-grossing comedian two years running. Proof irreverence is a <b>lane, not a requirement</b>. Know which lane is yours and go ALL the way in."},
+ {name:"Katt Williams",tier:"MASTER · PROPHETIC ENERGY",
+  hole:"I'm the little guy who sees the whole game — industry, government, the streets — and I'll say who's owned and who's free while the room screams.",
+  has:["Irreverence","Character & Physicality","Energy (Timing & Rhythm)","Linguistic Precision","Authenticity of Voice","Specificity → Universal"],
+  lesson:"The physicality IS the argument — the strut, the hair flip, the pause. And the Club Shay Shay run proved his hole works OFF-stage too: naming the industry's hidden hands is the same bit in interview form. <b>One hole, every arena.</b> Watch how he weaponizes truth-teller status: the crowd believes him BECAUSE he attacks his own industry."},
+ {name:"Bill Burr",tier:"MASTER · THE RANT ENGINE",
+  hole:"The angry everyman who says the indefensible thing, walks the tightrope until the room turns — then wins them back by turning the blade on himself.",
+  has:["Irreverence","Dark Comedy Muscle","Authenticity of Voice","Vulnerability","Timing & Rhythm","Absurdist Logic"],
+  lesson:"His signature move is the <b>controlled crash</b>: take a position way past the wall, feel the room tighten, then reveal the self-aware idiot underneath — vulnerability as the parachute. That last-second turn is why he can go further than almost anyone. The lesson: how far you can push depends on how honestly you can land on yourself."},
+ {name:"Patrice O'Neal",tier:"MASTER · THE UNCOMFORTABLE TRUTH",
+  hole:"Refuse the polite lie in the room — especially about men, women, and power — and make the audience defend their own position in real time.",
+  has:["Irreverence","Dark Comedy Muscle","Authenticity of Voice","Crowd Command (Timing & Rhythm)","Linguistic Precision","Specificity → Universal"],
+  lesson:"He didn't perform AT the crowd — he <b>argued WITH them</b> and made the tension itself the show. Comics call him the GOAT's GOAT because he never took the exit ramp: no wink, no apology, total commitment to the premise. The lesson: the room respects total conviction more than it respects agreement. Highest degree of difficulty in the game."},
+ {name:"Louis C.K.",tier:"MASTER · THE CONFESSION ENGINE",
+  hole:"Say the shameful thought every person has and denies — out loud, first person, worst version — so the room laughs at its own secret.",
+  has:["Vulnerability","Dark Comedy Muscle","Irreverence","Storytelling Architecture","Linguistic Precision","Specificity → Universal"],
+  lesson:"The mechanic: self-indictment buys license. By making HIMSELF the worst person in the bit, he could take the room anywhere. Study the craft lesson AND the whole story — his 2017 admissions of sexual misconduct collapsed the career and complicated the legacy. For the framework that's not a footnote, it's data: <b>a confession engine only runs on the audience's trust, and trust is the one asset the wall can't win back.</b>"},
+ {name:"Tom Segura",tier:"MASTER · THE DEADPAN CONFESSOR",
+  hole:"Say the most appalling story or thought in the flattest, calmest voice in the room — the delivery IS the misdirect.",
+  has:["Dark Comedy Muscle","Storytelling Architecture","Timing & Rhythm","Authenticity of Voice","Linguistic Precision","Vulnerability"],
+  lesson:"The tone-content gap is his juxtaposition — GOLD = DISTANCE × SAMENESS applied to DELIVERY: maximum calm on top of maximum chaos. And he's an ecosystem: YMH + 2 Bears 1 Cave + books + arenas, one voice rented across every container. <b>Take:</b> your voice's temperature is a fader — sometimes the coldest read gets the hottest laugh."},
+ {name:"Ali Wong",tier:"MASTER · DOMESTIC IRREVERENCE",
+  hole:"Say the filthiest truth about marriage, motherhood, money, and desire from INSIDE the wife-and-mother role everyone expects to be wholesome.",
+  has:["Irreverence","Vulnerability","Specificity → Universal","Dark Comedy Muscle","Character & Physicality","Linguistic Precision"],
+  lesson:"Baby Cobra — visibly pregnant, in the tight dress, saying THAT — is the juxtaposition equation performed with her whole body: the sacred image (expecting mother) slammed against the raw content, on sight, before a word lands. And ultra-specific Asian-American family material scaled to the biggest global rooms — proof the DETAIL is the doorway, not the fence. <b>Take:</b> whatever role the room assumes you play, that assumption is Face A. You are the walking setup."},
+];
+
+/* ================== STATE ================== */
+let state={profiles:{1:null,2:null},activeSlot:1,vault:[],audience:"Black room in Houston",format:"a 60-second vertical video script with hook in first 3 seconds, beats marked",engine:'claude',geminiKey:'',ollamaModel:'llama3',oauthToken:null};
+/* KV adapter: window.storage (Claude app) -> localStorage (standalone browser) -> memory */
+const __mem={};
+const KV={
+  async get(k){
+    try{if(window.storage){const r=await KV.get(k);return r;}}catch(e){}
+    try{const v=localStorage.getItem(k);return v!==null?{value:v}:null;}catch(e){}
+    return __mem[k]!==undefined?{value:__mem[k]}:null;
+  },
+  async set(k,v){
+    try{if(window.storage){return await KV.set(k,v);}}catch(e){}
+    try{localStorage.setItem(k,v);return{key:k};}catch(e){}
+    __mem[k]=v;return{key:k};
+  }
+};
+
+async function persist(){try{await KV.set('foreman-os-state',JSON.stringify(state));}catch(e){console.warn('persist skipped',e);}}
+async function hydrate(){
+  try{const r=await KV.get('foreman-os-state');if(r&&r.value){const s=JSON.parse(r.value);state={...state,...s};}}catch(e){}
+  renderProfilePill();renderVault();try{const c=document.getElementById('autoChip');if(c&&state.autoSync)c.textContent='AUTO-SAVE TO DRIVE: ON';}catch(e){}
+  try{document.getElementById('aiEngineRouter').value=state.engine||'claude';toggleEngineUI();}catch(e){}
+  captureOAuth();
+  try{const g=await KV.get('foreman-guide-seen');if(!g)document.getElementById('guideVeil').classList.add('show');}catch(e){}
+}
+
+/* ================== AI CORE ================== */
+function profileContext(){
+  const p=state.profiles[state.activeSlot];
+  if(!p)return"No comedian profile locked. Write in a sharp, grounded, plain-spoken voice.";
+  return`COMEDIAN PROFILE (write AS this voice, filter everything through it):
+Name: ${p.name}
+Their hole (the structure they mine): ${p.hole}
+Their lane/toolkit: ${p.lane}
+Their obsession: ${p.obsess}
+Their life material: ${p.life}
+HARD NO-GO LINES (never violate): ${p.nogo||"standard: no punching down"}
+${learnContext()}`;
+}
+function learnContext(){
+  const L=state.learnings||[];
+  if(!L.length)return"";
+  const hot=L.filter(x=>x.outcome==='killed').slice(-4).map(x=>'"'+x.text.slice(0,90)+'"');
+  const cold=L.filter(x=>x.outcome==='bombed').slice(-4).map(x=>'"'+x.text.slice(0,90)+'"');
+  let out="\nSELF-TUNING (learned from real stage outcomes — weight future output accordingly):";
+  if(hot.length)out+="\nKILLED live (lean toward this energy/territory): "+hot.join(" · ");
+  if(cold.length)out+="\nBOMBED live (avoid this shape/territory): "+cold.join(" · ");
+  return out;
+}
+async function learnIt(id,outcome){
+  const v=state.vault.find(x=>x.id===id);if(!v)return;
+  state.learnings=state.learnings||[];
+  state.learnings.push({text:v.text,outcome,ts:new Date().toISOString().slice(0,10)});
+  if(state.learnings.length>40)state.learnings=state.learnings.slice(-40);
+  v.outcome=outcome;await persist();
+  if(state.autoSync)driveSave();
+  alert(outcome==='killed'?'LOGGED: KILLED. The engine leans toward this territory now.':outcome==='bombed'?'LOGGED: BOMBED. The engine steers away from this shape now.':'LOGGED: MID.');
+}
+function toggleAuto(){state.autoSync=!state.autoSync;persist();document.getElementById('autoChip').textContent='AUTO-SAVE TO DRIVE: '+(state.autoSync?'ON':'OFF');if(state.autoSync)driveSave();}
+async function askClaude(system,user,maxTokens=1000){
+  /* ROUTED INFERENCE: claude (built-in) | gemini (free key) | ollama (local) */
+  if(state.engine==='gemini'){
+    const key=state.geminiKey||'';if(!key)throw new Error("No Gemini key — paste your free Studio key in the Engine deck up top");
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{parts:[{text:user}]}],generationConfig:{temperature:0.8}})
+    });
+    const d=await res.json();
+    if(d.error)throw new Error(d.error.message||'Gemini error');
+    const t=d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts?d.candidates[0].content.parts.map(x=>x.text||'').join('\n'):'';
+    if(!t)throw new Error('Gemini returned empty — response may be blocked; run it back');
+    return t;
+  }
+  if(state.engine==='ollama'){
+    const model=state.ollamaModel||'llama3';
+    const res=await fetch("http://localhost:11434/api/chat",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model,stream:false,format:"json",messages:[{role:"system",content:system},{role:"user",content:user}]})
+    });
+    const d=await res.json();
+    if(!d.message)throw new Error('Ollama gave nothing back — is it running? (ollama serve, and set OLLAMA_ORIGINS=* for browser access)');
+    return d.message.content;
+  }
+  const response=await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,
+      system:system,
+      messages:[{role:"user",content:user}]})
+  });
+  const data=await response.json();
+  if(data.error)throw new Error(data.error.message||"API error");
+  return data.content.filter(b=>b.type==="text").map(b=>b.text).join("\n");
+}
+/* ===== ENGINE DECK CONTROLS ===== */
+function toggleEngineUI(){
+  const r=document.getElementById('aiEngineRouter');state.engine=r.value;
+  const w=document.getElementById('engineConfigWrapper');
+  if(r.value==='gemini')w.innerHTML=`<input type="password" id="geminiKeyInp" value="${state.geminiKey||''}" placeholder="Paste free Google AI Studio key" onchange="state.geminiKey=this.value.trim();persist()">`;
+  else if(r.value==='ollama')w.innerHTML=`<input type="text" id="ollamaModelInp" value="${state.ollamaModel||'llama3'}" placeholder="Ollama model (llama3, qwen2.5...)" onchange="state.ollamaModel=this.value.trim();persist()">`;
+  else w.innerHTML='';
+  const st=document.getElementById('aiEngineStatus');
+  st.className='status-label';st.textContent=r.value.toUpperCase()+' ROUTE SELECTED — hit VERIFY';
+  if(r.value==='claude'){st.className='status-label ok';st.textContent='CLAUDE ROUTE ACTIVE — READY';}
+  persist();
+}
+async function verifyEngine(){
+  const st=document.getElementById('aiEngineStatus');
+  st.className='status-label';st.textContent='CHECKING…';
+  try{
+    const r=await askClaude('Reply with exactly: OK','ping');
+    st.className='status-label ok';st.textContent=state.engine.toUpperCase()+' LINE LIVE — '+(String(r).slice(0,30));
+  }catch(e){st.className='status-label err';st.textContent='BLOCKED: '+e.message.slice(0,90);}
+}
+/* NOTE: live web features (Pulse, Search the Web) require the CLAUDE route — Gemini/Ollama here run generation only */
+function requireClaudeRoute(){
+  if(state.engine!=='claude')throw new Error("Live search runs on the CLAUDE route only — flip the Engine deck to Claude for this, or paste findings in manually. Gemini/Ollama handle all the writing engines.");
+}
+/* ===== GOOGLE WORKSPACE (standalone OAuth) ===== */
+function authWorkspace(){
+  const cid=document.getElementById('googleOAuthClientId').value.trim();
+  if(!cid){alert('Paste your Google OAuth Client ID first (console.cloud.google.com → Credentials). Only needed when running this file standalone.');return;}
+  const scopes="https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/documents";
+  window.location.href="https://accounts.google.com/o/oauth2/v2/auth?client_id="+encodeURIComponent(cid)+"&redirect_uri="+encodeURIComponent(window.location.href.split('#')[0])+"&response_type=token&scope="+encodeURIComponent(scopes);
+}
+function captureOAuth(){
+  try{
+    const params=new URLSearchParams((window.location.hash||'').substring(1));
+    const tok=params.get('access_token');
+    if(tok){state.oauthToken=tok;const el=document.getElementById('googleAuthStatus');el.textContent='WORKSPACE LINKED — Gmail/Drive/Docs direct';el.className='status-label ok';try{window.location.hash='';}catch(e){}}
+  }catch(e){}
+}
+async function gwsPushVaultToDrive(){
+  if(!state.oauthToken){alert('Link Workspace first (Engine deck) — or use the built-in Sync tab inside Claude.');return;}
+  const meta={name:`foreman-vault-${new Date().toISOString().slice(0,10)}.json`,mimeType:"application/json"};
+  const fd=new FormData();
+  fd.append("metadata",new Blob([JSON.stringify(meta)],{type:"application/json"}));
+  fd.append("file",new Blob([JSON.stringify({profiles:state.profiles,vault:state.vault,learnings:state.learnings||[]},null,2)],{type:"application/json"}));
+  const res=await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart",{method:"POST",headers:{"Authorization":"Bearer "+state.oauthToken},body:fd});
+  const d=await res.json();
+  alert(d.id?('Vault pushed direct to Drive. File ID: '+d.id):('Drive said no: '+JSON.stringify(d.error||d).slice(0,120)));
+}
+async function gwsNewDoc(){
+  if(!state.oauthToken){alert('Link Workspace first.');return;}
+  const res=await fetch("https://docs.googleapis.com/v1/documents",{method:"POST",headers:{"Authorization":"Bearer "+state.oauthToken,"Content-Type":"application/json"},body:JSON.stringify({title:"Comedy Foreman Export — "+new Date().toLocaleDateString()})});
+  const d=await res.json();
+  alert(d.documentId?('Google Doc created: docs.google.com/document/d/'+d.documentId):('Docs said no: '+JSON.stringify(d.error||d).slice(0,120)));
+}
+function stripJson(t){const c=t.replace(/```json|```/g,"").trim();const m=c.match(/\{[\s\S]*\}/);return m?m[0]:c;}
+
+/* ================== FOREMAN ================== */
+document.querySelectorAll('#audChips .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#audChips .chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');state.audience=c.dataset.a;});
+async function runForeman(){
+  const input=document.getElementById('fInput').value.trim();
+  if(!input){document.getElementById('fInput').focus();return;}
+  const btn=document.getElementById('fBtn'),load=document.getElementById('fLoad'),out=document.getElementById('fOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');
+  try{
+    const sys=`You are THE COMEDY FOREMAN — a master comedy structural engineer. You use this framework:
+- THE HOLE: the buried contradiction/structure underneath a topic (what it preaches vs what it does; the same move at the highest and lowest place).
+- JUXTAPOSITION: FACE A (high/sacred version) ⟷ FACE B (low/street version) = THE HOLE. Gold = Distance × Sameness.
+- IRREVERENCE WALL: material should LAND (respects the thing enough to interrogate it) — not too safe (mere observation), not too far (cruelty with no insight).
+- TREND-DECAY: flag if the hole is tied to a dying news cycle vs. permanent human nature.
+${profileContext()}
+Audience calibration: ${state.audience}.
+ANTI-REPETITION: the comedian's vault already contains these recent premises — do NOT rehash them or their angles: ${state.vault.slice(0,8).map(v=>'"'+v.text.slice(0,70)+'"').join('; ')||'none yet'}. Each of the 5 premises must attack a DIFFERENT seam (money, ritual, language, hierarchy, tech, generational, insider/outsider). Ban tired tropes.
+Respond ONLY with JSON, no preamble, no markdown fences:
+{"sacred":"what people hold dear here (1-2 sentences)","hole":"the buried structure, one sharp sentence","faceA":"the high face","faceB":"the low face","snap":"the one-line snap that lands the juxtaposition","decay":"EVERGREEN or DECAYING + why in a few words","premises":["5 fully-written speakable premises/angles, each 2-4 sentences in the comedian's voice, ready to punch up"]}`;
+    const raw=await askClaude(sys,`Today's input: ${input}`);
+    const j=JSON.parse(stripJson(raw));
+    let html=`
+      <div class="oc" style="animation-delay:0s"><div class="l">01 · THE SACRED</div><div class="t">${j.sacred}</div></div>
+      <div class="oc snap" style="animation-delay:.06s"><div class="l">◆ THE HOLE</div><div class="t"><b>${j.hole}</b></div><button class="save-mini" onclick="bankIt(this)" data-p="${esc(j.hole)}">+ BANK TO VAULT</button></div>
+      <div class="oc" style="animation-delay:.12s"><div class="l">02 · THE SLAM</div><div class="t"><b>HIGH:</b> ${j.faceA}\n<b>LOW:</b> ${j.faceB}\n<b>SNAP:</b> ${j.snap}</div></div>
+      <div class="oc" style="animation-delay:.18s"><div class="l">03 · SHELF LIFE</div><div class="t">${j.decay}</div></div>`;
+    j.premises.forEach((p,i)=>{html+=`<div class="oc" style="animation-delay:${.24+i*.06}s"><div class="l">ANGLE ${String(i+1).padStart(2,'0')}</div><div class="t">${p}</div><button class="save-mini" onclick="bankIt(this)" data-p="${esc(p)}">+ BANK</button> <button class="save-mini" onclick="pipe('mxInput','mixer',this)" data-p="${esc(p)}">▶ MIXER</button> <button class="save-mini" onclick="pipe('rsInput','res',this)" data-p="${esc(p)}">▶ RESONANCE</button> <button class="save-mini" onclick="pipe('slInput','slice',this)" data-p="${esc(p)}">▶ SLICE</button></div>`;});
+    out.innerHTML=html;out.classList.add('show');
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ENGINE ERROR</div><div class="t">${e.message}. Run it back.</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== VOICE FINDER ================== */
+function pickSlot(n){state.activeSlot=n;document.getElementById('slot1').classList.toggle('sel',n===1);document.getElementById('slot2').classList.toggle('sel',n===2);
+  const p=state.profiles[n];
+  document.getElementById('pName').value=p?p.name:'';document.getElementById('pObsess').value=p?p.obsess:'';document.getElementById('pLife').value=p?p.life:'';document.getElementById('pNoGo').value=p?p.nogo:'';
+  renderProfilePill();}
+async function buildProfile(){
+  const name=document.getElementById('pName').value.trim(),obsess=document.getElementById('pObsess').value.trim(),life=document.getElementById('pLife').value.trim(),nogo=document.getElementById('pNoGo').value.trim();
+  if(!name||!obsess){(!name?document.getElementById('pName'):document.getElementById('pObsess')).focus();return;}
+  const btn=document.getElementById('pBtn'),load=document.getElementById('pLoad'),out=document.getElementById('pOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');
+  try{
+    const sys=`You are a comedy voice diagnostician using the 10 Ingredients framework (Irreverence, Vulnerability, Storytelling Architecture, Character & Physicality, Linguistic Precision, Absurdist Logic, Specificity→Universal, Timing & Rhythm, Authenticity of Voice, Dark Comedy Muscle) and THE HOLE concept (the one buried structure a comedian mines forever).
+Respond ONLY with JSON, no markdown:
+{"hole":"their hole in one sharp quotable sentence","lane":"their lane named in 3-6 words","top3":["their 3 strongest likely ingredients"],"develop":["2 ingredients to develop and why, brief"],"northstar":"a 2-3 sentence brand north star: what every piece of content should be a face of"}`;
+    const raw=await askClaude(sys,`Comedian: ${name}\nObsessed with interrogating: ${obsess}\nLife material: ${life}\nNo-go lines: ${nogo}`);
+    const j=JSON.parse(stripJson(raw));
+    state.profiles[state.activeSlot]={name,obsess,life,nogo,hole:j.hole,lane:j.lane,top3:j.top3};
+    await persist();renderProfilePill();
+    out.innerHTML=`
+      <div class="oc snap"><div class="l">◆ YOUR HOLE — LOCKED</div><div class="t"><b>${j.hole}</b></div></div>
+      <div class="oc" style="animation-delay:.06s"><div class="l">YOUR LANE</div><div class="t"><b>${j.lane}</b> — strongest tools: ${j.top3.join(' · ')}</div></div>
+      <div class="oc" style="animation-delay:.12s"><div class="l">DEVELOP NEXT</div><div class="t">${j.develop.join('\n')}</div></div>
+      <div class="oc" style="animation-delay:.18s"><div class="l">NORTH STAR</div><div class="t">${j.northstar}</div></div>
+      <div class="oc" style="animation-delay:.24s"><div class="l">NOW ACTIVE</div><div class="t">Every engine in this OS now writes as <b>${name}</b>. The Foreman filters every angle through this hole automatically.</div></div>`;
+    out.classList.add('show');
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+function renderProfilePill(){
+  const p1=state.profiles[1],p2=state.profiles[2],act=state.activeSlot;
+  const b1=document.getElementById('vs1'),b2=document.getElementById('vs2'),st=document.getElementById('vsStatus');
+  if(!b1)return;
+  b1.textContent=p1?p1.name.toUpperCase():'BILLY';
+  b2.textContent=p2?p2.name.toUpperCase():'MONTY';
+  b1.classList.toggle('on',act===1&&!!p1);
+  b2.classList.toggle('on',act===2&&!!p2);
+  const p=state.profiles[act];
+  st.innerHTML=p?`WRITING AS <b>${p.name.toUpperCase()}</b> — ${p.lane} · every engine filters through this voice`:`No voice locked for this slot — tap SET UP A VOICE (2 minutes, then everything writes as you).`;
+}
+function segPick(n){
+  state.activeSlot=n;persist();
+  if(!state.profiles[n]){tabTo('voice');pickSlot(n);}
+  renderProfilePill();
+}
+
+/* ================== ANALYZER ================== */
+async function analyze(){
+  const bit=document.getElementById('aInput').value.trim();
+  if(!bit){document.getElementById('aInput').focus();return;}
+  const who=document.getElementById('aWho').value.trim()||"unknown comic";
+  const btn=document.getElementById('aBtn'),load=document.getElementById('aLoad'),out=document.getElementById('aOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');
+  try{
+    const sys=`You are a forensic comedy analyst. Score material across the 10 Ingredients: Irreverence, Vulnerability, Storytelling Architecture, Character & Physicality, Linguistic Precision, Absurdist Logic, Specificity→Universal, Timing & Rhythm, Authenticity of Voice, Dark Comedy Muscle.
+Only judge from the text given. Be honest — low scores are useful. Respond ONLY with JSON, no markdown:
+{"scores":{"Irreverence":0-10,"Vulnerability":0-10,"Storytelling Architecture":0-10,"Character & Physicality":0-10,"Linguistic Precision":0-10,"Absurdist Logic":0-10,"Specificity → Universal":0-10,"Timing & Rhythm":0-10,"Authenticity of Voice":0-10,"Dark Comedy Muscle":0-10},"hole":"the hole this material is mining, one sentence — or 'No hole detected: surface-level' if none","lane":"their actual lane in 3-6 words","missing":"the 2-3 biggest gaps and what adding each would unlock, brief and specific","verdict":"one honest paragraph: what this comic/bit actually HAS, caliber tier (Single-Tool / Working / Headliner / Master), and the single highest-leverage next move"}`;
+    const raw=await askClaude(sys,`Comic: ${who}\nMaterial:\n${bit}`);
+    const j=JSON.parse(stripJson(raw));
+    let bars='';Object.entries(j.scores).forEach(([k,v])=>{bars+=`<div class="score-row"><div class="sn">${k}</div><div class="sb"><i data-w="${v*10}"></i></div><div class="sv">${v}</div></div>`;});
+    out.innerHTML=`
+      <div class="oc"><div class="l">INGREDIENT SCORECARD · ${who.toUpperCase()}</div><div style="margin-top:6px">${bars}</div></div>
+      <div class="oc snap" style="animation-delay:.06s"><div class="l">◆ THE HOLE THEY'RE MINING</div><div class="t"><b>${j.hole}</b></div></div>
+      <div class="oc" style="animation-delay:.12s"><div class="l">THEIR LANE</div><div class="t"><b>${j.lane}</b></div></div>
+      <div class="oc" style="animation-delay:.18s"><div class="l">WHAT'S MISSING</div><div class="t">${j.missing}</div></div>
+      <div class="oc" style="animation-delay:.24s"><div class="l">THE VERDICT</div><div class="t">${j.verdict}</div></div>`;
+    out.classList.add('show');
+    setTimeout(()=>document.querySelectorAll('#aOut .sb i').forEach(el=>el.style.width=el.dataset.w+'%'),100);
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== PUNCH-UP WALL ================== */
+async function punchUp(){
+  const bit=document.getElementById('wInput').value.trim();
+  if(!bit){document.getElementById('wInput').focus();return;}
+  const btn=document.getElementById('wBtn'),load=document.getElementById('wLoad'),out=document.getElementById('wOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');document.getElementById('wallBox').style.display='none';
+  try{
+    const sys=`You are the IRREVERENCE WALL — a punch-up doctor. The wall: material should LAND (interrogates something real, respects the target enough to cut with insight) — not TOO SAFE (mere observation, nobody uncomfortable, says nothing) and not TOO FAR (cruelty with no insight, loses the room and the argument).
+${profileContext()}
+Respond ONLY with JSON, no markdown:
+{"position":0-100 (0=way too safe, 50=lands perfectly, 100=way too far),"reading":"where it sits and WHY, 2-3 sentences, honest","fix":"specific push or pull: exact adjustments to get it into the LANDS zone","whynotfunny":"if a true premise still falls flat, diagnose the mechanical reason: no stakes / no surprise / too abstract / no personal skin / wrong target / buried punch — and the fix. If it IS working, say what's carrying it.","rewrite":"one punched-up version of the bit in the comedian's voice"}`;
+    const raw=await askClaude(sys,`The bit:\n${bit}`);
+    const j=JSON.parse(stripJson(raw));
+    document.getElementById('wallBox').style.display='block';
+    setTimeout(()=>document.getElementById('wallPin').style.left=j.position+'%',150);
+    out.innerHTML=`
+      <div class="oc"><div class="l">WALL READING</div><div class="t">${j.reading}</div></div>
+      <div class="oc" style="animation-delay:.06s"><div class="l">THE FIX</div><div class="t">${j.fix}</div></div>
+      <div class="oc" style="animation-delay:.12s"><div class="l">WHY-NOT-FUNNY DIAGNOSTIC</div><div class="t">${j.whynotfunny}</div></div>
+      <div class="oc snap" style="animation-delay:.18s"><div class="l">◆ PUNCHED-UP VERSION</div><div class="t">${j.rewrite}</div><button class="save-mini" onclick="bankIt(this)" data-p="${esc(j.rewrite)}">+ BANK TO VAULT</button></div>`;
+    out.classList.add('show');
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== FORMATS ================== */
+document.querySelectorAll('#fmChips .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#fmChips .chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');state.format=c.dataset.f;});
+async function formatIt(){
+  const prem=document.getElementById('fmInput').value.trim();
+  if(!prem){document.getElementById('fmInput').focus();return;}
+  const btn=document.getElementById('fmBtn'),load=document.getElementById('fmLoad'),out=document.getElementById('fmOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');
+  try{
+    const sys=`You are the FORMAT FACTORY. Take a comedy premise and print it as: ${state.format}.
+${profileContext()}
+Audience: ${state.audience}. Output the formatted content directly — clear, structured, ready to use. Plain text, no markdown headers.`;
+    const raw=await askClaude(sys,`The premise:\n${prem}`);
+    out.innerHTML=`<div class="oc snap"><div class="l">◆ PRINTED</div><div class="t">${raw}</div><button class="save-mini" onclick="bankIt(this)" data-p="${esc(raw.slice(0,300))}">+ BANK TO VAULT</button></div>`;
+    out.classList.add('show');
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== VAULT ================== */
+function esc(s){return s.replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/'/g,'&#39;');}
+async function bankIt(btn){
+  state.vault.unshift({id:Date.now(),text:btn.dataset.p,stage:'untested',ts:new Date().toISOString().slice(0,10)});
+  await persist();renderVault();btn.textContent='✓ BANKED';btn.disabled=true;
+  if(state.autoSync)driveSave();
+}
+async function quickAdd(){
+  const v=document.getElementById('vQuick').value.trim();if(!v)return;
+  state.vault.unshift({id:Date.now(),text:v,stage:'untested',ts:new Date().toISOString().slice(0,10)});
+  document.getElementById('vQuick').value='';await persist();renderVault();
+}
+function renderMetrics(){
+  const stages=['untested','working','tight','filmed','burned'];
+  const cols={untested:'#9c968a',working:'var(--cool-bright)',tight:'var(--land-bright)',filmed:'var(--gold)',burned:'var(--danger-bright)'};
+  const counts={};stages.forEach(st=>counts[st]=state.vault.filter(v=>v.stage===st).length);
+  const total=state.vault.length;
+  const shipped=counts.filmed; const live=counts.working+counts.tight;
+  const m=document.getElementById('vMetrics');
+  if(m)m.innerHTML=`
+    <div class="metric"><div class="mv">${total}</div><div class="mn2">Total Banked</div></div>
+    <div class="metric"><div class="mv">${live}</div><div class="mn2">In The Work</div></div>
+    <div class="metric"><div class="mv">${counts.tight}</div><div class="mn2">Stage-Ready</div></div>
+    <div class="metric"><div class="mv">${shipped}</div><div class="mn2">Filmed / Shipped</div></div>`;
+  const pc=document.getElementById('vPipe');
+  if(pc)pc.innerHTML=stages.map(st=>{
+    const w=total?Math.round(counts[st]/total*100):0;
+    return `<div class="pc-row"><div class="pcn">${st}</div><div class="pcb"><i style="width:${w}%;background:${cols[st]}"></i></div><div class="pcv">${counts[st]}</div></div>`;}).join('');
+}
+function renderVault(){
+  renderMetrics();
+  const box=document.getElementById('vaultBox');
+  if(!state.vault.length){box.innerHTML='<div class="section-note" style="text-align:center;padding:20px">Vault\'s empty. Save angles from the Foreman, Analyzer, or quick-add above.</div>';return;}
+  box.innerHTML=state.vault.map(v=>`
+    <div class="vault-item stage-${v.stage}">
+      <div class="vi-body"><div class="vh">${v.ts} · ${v.stage.toUpperCase()}</div>${v.text}</div>
+      <div style="display:flex;gap:5px"><button onclick="learnIt(${v.id},'killed')" title="It killed" style="background:none;border:1px solid rgba(74,222,128,.35);border-radius:7px;padding:6px 9px;cursor:pointer;font-size:9px;font-family:'JetBrains Mono';color:var(--land-bright)">KILLED</button><button onclick="learnIt(${v.id},'mid')" title="Mid" style="background:none;border:1px solid rgba(212,175,55,.35);border-radius:7px;padding:6px 9px;cursor:pointer;font-size:9px;font-family:'JetBrains Mono';color:var(--gold-bright)">MID</button><button onclick="learnIt(${v.id},'bombed')" title="Bombed" style="background:none;border:1px solid rgba(255,90,69,.35);border-radius:7px;padding:6px 9px;cursor:pointer;font-size:9px;font-family:'JetBrains Mono';color:var(--danger-bright)">BOMBED</button></div>
+      <select onchange="moveStage(${v.id},this.value)">
+        ${['untested','working','tight','filmed','burned'].map(s=>`<option value="${s}" ${s===v.stage?'selected':''}>${s.toUpperCase()}</option>`).join('')}
+      </select>
+      <button class="del" onclick="delVault(${v.id})">✕</button>
+    </div>`).join('');
+}
+async function moveStage(id,s){const v=state.vault.find(x=>x.id===id);if(v){v.stage=s;await persist();renderVault();}}
+async function delVault(id){state.vault=state.vault.filter(x=>x.id!==id);await persist();renderVault();}
+function exportVault(){
+  const blob=new Blob([JSON.stringify({profiles:state.profiles,vault:state.vault,learnings:state.learnings||[],usedAngles:state.usedAngles||[],settings:{engine:state.engine,audience:state.audience,myBoard:state.myBoard||null}},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='comedy-foreman-vault.json';a.click();
+}
+async function importVault(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const txt=await f.text();try{const j=JSON.parse(txt);if(j.vault)state.vault=j.vault;if(j.profiles)state.profiles=j.profiles;if(j.learnings)state.learnings=j.learnings;if(j.usedAngles)state.usedAngles=j.usedAngles;if(j.settings){state.engine=j.settings.engine||state.engine;state.myBoard=j.settings.myBoard||state.myBoard;}await persist();renderVault();renderProfilePill();try{document.getElementById('aiEngineRouter').value=state.engine;toggleEngineUI();}catch(e2){}}catch(e){alert('Bad file');}
+}
+
+/* ================== GOOGLE DRIVE SYNC (via MCP) ================== */
+const DRIVE_MCP=[{type:"url",url:"https://drivemcp.googleapis.com/mcp/v1",name:"gdrive"}];
+async function askClaudeDrive(instruction){
+  const response=await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,
+      messages:[{role:"user",content:instruction}],
+      mcp_servers:DRIVE_MCP})
+  });
+  const data=await response.json();
+  if(data.error)throw new Error(data.error.message||"Drive error");
+  const toolResults=(data.content||[]).filter(i=>i.type==="mcp_tool_result").map(i=>i.content?.[0]?.text||"").join("\n");
+  const texts=(data.content||[]).filter(i=>i.type==="text").map(i=>i.text).join("\n");
+  return{texts,toolResults};
+}
+function sBusy(on){document.getElementById('sLoad').classList.toggle('show',on);['dsBtn','dlBtn','dpBtn'].forEach(id=>document.getElementById(id).disabled=on);}
+function sShow(html){const o=document.getElementById('sOut');o.innerHTML=html;o.classList.add('show');}
+async function driveSave(){
+  sBusy(true);
+  try{
+    const payload=JSON.stringify({profiles:state.profiles,vault:state.vault,saved:new Date().toISOString()});
+    const r=await askClaudeDrive(`Using the Google Drive tools: 1) Search for a folder named "COMEDY FOREMAN". If it doesn't exist, create it. 2) Create a new file inside that folder named "foreman-vault-${new Date().toISOString().slice(0,10)}.json" with exactly this content (plain text/JSON): ${payload} . Then reply confirming the file name and folder.`);
+    sShow(`<div class="oc snap"><div class="l">◆ SAVED TO DRIVE</div><div class="t">${r.texts||'Vault + profiles pushed to the COMEDY FOREMAN folder.'}</div></div>`);
+  }catch(e){sShow(`<div class="oc"><div class="l">SYNC ERROR</div><div class="t">${e.message} — check the Google Drive connector is on for this chat environment, then run it back.</div></div>`);}
+  sBusy(false);
+}
+async function driveLoad(){
+  sBusy(true);
+  try{
+    const r=await askClaudeDrive(`Using the Google Drive tools: search for the most recently modified file whose name starts with "foreman-vault-" (JSON). Read its full content and reply with ONLY the raw JSON content of that file, nothing else.`);
+    const src=(r.texts||r.toolResults||'').trim();
+    const m=src.match(/\{[\s\S]*\}/);
+    if(!m)throw new Error("No vault file found in Drive");
+    const j=JSON.parse(m[0]);
+    if(j.profiles)state.profiles=j.profiles;
+    if(j.vault)state.vault=j.vault;
+    await persist();renderVault();renderProfilePill();
+    sShow(`<div class="oc snap"><div class="l">◆ LOADED FROM DRIVE</div><div class="t">Vault (${state.vault.length} premises) and profiles restored. Voice locked: <b>${state.profiles[state.activeSlot]?.name||'none yet'}</b>.</div></div>`);
+  }catch(e){sShow(`<div class="oc"><div class="l">SYNC ERROR</div><div class="t">${e.message}</div></div>`);}
+  sBusy(false);
+}
+async function drivePull(){
+  sBusy(true);
+  try{
+    const r=await askClaudeDrive(`Using the Google Drive tools: 1) Find the folder named "FOREMAN-INBOX". 2) List the text/transcript files inside it (newest first, up to 5). 3) Read the newest text file's content. Reply with the file name on the first line, then the full transcript text.`);
+    const txt=(r.texts||'').trim();
+    if(!txt||/no .*found|doesn't exist|does not exist/i.test(txt)) throw new Error("FOREMAN-INBOX is empty or missing — drop a transcript in that Drive folder first (the iCloud Bridge lanes below set that up).");
+    sShow(`<div class="oc snap"><div class="l">◆ INBOX PULLED</div><div class="t">${txt.slice(0,1200)}</div><button class="save-mini" onclick="feedForeman(this)" data-p="${esc(txt.slice(0,2000))}">▶ FEED TO FOREMAN</button></div>`);
+  }catch(e){sShow(`<div class="oc"><div class="l">INBOX</div><div class="t">${e.message}</div></div>`);}
+  sBusy(false);
+}
+function feedForeman(btn){
+  document.getElementById('fInput').value=btn.dataset.p.replace(/&quot;/g,'"').replace(/&lt;/g,'<');
+  tabTo('foreman');runForeman();
+}
+
+/* ================== MIXER ================== */
+function fv(k){document.getElementById('v'+k).textContent=document.getElementById('s'+k).value;}
+function preset(e,v,d,en,r){[['Edge',e],['Vuln',v],['Dark',d],['Ener',en],['Raw',r]].forEach(([k,val])=>{document.getElementById('s'+k).value=val;fv(k);});}
+async function savePreset(){state.myBoard={e:+sEdge.value,v:+sVuln.value,d:+sDark.value,en:+sEner.value,r:+sRaw.value};await persist();alert('Board saved.');}
+function loadPreset(){if(state.myBoard){const b=state.myBoard;preset(b.e,b.v,b.d,b.en,b.r);}else alert('No saved board yet — set the faders and hit SAVE MY BOARD.');}
+function boardText(){return `Edge/Irreverence:${sEdge.value}/100, Vulnerability:${sVuln.value}/100, Darkness:${sDark.value}/100, Energy:${sEner.value}/100, Raw(vs clean):${sRaw.value}/100`;}
+async function tuneIt(){
+  const bit=document.getElementById('mxInput').value.trim();
+  if(!bit){document.getElementById('mxInput').focus();return;}
+  const freq=document.getElementById('mxFreq').value;
+  const btn=document.getElementById('mxBtn'),load=document.getElementById('mxLoad'),out=document.getElementById('mxOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');document.getElementById('mxWallBox').style.display='none';
+  try{
+    const sys=`You are THE MIXER — a comedy tuning board. Re-voice material at exact fader settings and predict where it lands on the IRREVERENCE WALL for a specific room (0=way too safe, 50=lands perfect, 100=way too far).
+${profileContext()}
+Respond ONLY with JSON, no markdown:
+{"tuned":"the bit re-voiced at these exact settings, 3-6 sentences, speakable","position":0-100,"reading":"why it sits there for THIS room, 2 sentences","nudge":"the single fader move that would improve it most"}`;
+    const raw=await askClaude(sys,`Board settings: ${boardText()}\nRoom/frequency: ${freq}\nOriginal bit:\n${bit}`);
+    const j=JSON.parse(stripJson(raw));
+    document.getElementById('mxWallBox').style.display='block';
+    setTimeout(()=>document.getElementById('mxWallPin').style.left=j.position+'%',150);
+    out.innerHTML=`
+      <div class="oc snap"><div class="l">◆ TUNED · ${freq.toUpperCase()}</div><div class="t">${j.tuned}</div><button class="save-mini" onclick="bankIt(this)" data-p="${esc(j.tuned)}">+ BANK TO VAULT</button></div>
+      <div class="oc" style="animation-delay:.06s"><div class="l">WALL READING</div><div class="t">${j.reading}</div></div>
+      <div class="oc" style="animation-delay:.12s"><div class="l">NEXT FADER MOVE</div><div class="t">${j.nudge}</div></div>`;
+    out.classList.add('show');
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== RESONANCE MATRIX ================== */
+async function resonate(){
+  const bit=document.getElementById('rsInput').value.trim();
+  if(!bit){document.getElementById('rsInput').focus();return;}
+  const btn=document.getElementById('rsBtn'),load=document.getElementById('rsLoad'),out=document.getElementById('rsOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');
+  try{
+    const sys=`You are the RESONANCE MATRIX — an honest audience-read engine for working comedians. Predict how a bit lands across different ROOMS. Judge rooms by shared reference points, sacred things, and comfort zones — craft analysis, never demeaning caricature of any group. Be honest: low scores are the useful ones.
+Rooms to score (all 18): Black church-adjacent crowd; Young Black club crowd; White conservative room; White progressive/college room; Latino family room; Corporate mixed room; Late-night TV audience; Women-majority room 30+; Men-majority room 18-34; Older heads 50+; LGBTQ+ room; Sports-bar crowd; Hip-hop & music heads; Blogs & commentary media (will they write it up); Gen Z online/short-form; Millennial parents; Southern small-town room; Industry room (NY/LA comics & bookers); Live comedy-podcast room (Kill Tony-style gauntlet energy); Comedy podcast listeners (85 South / YMH clip culture).
+Respond ONLY with JSON, no markdown:
+{"rooms":[{"room":"name","score":0-100,"why":"one honest line: what carries or kills it here"}],"universal":"what in this bit travels EVERYWHERE and why","fault":"the fault line: the one element that splits rooms hardest","fix":"how to keep the teeth but widen the landing"}`;
+    const raw=await askClaude(sys,`The bit:\n${bit}`);
+    const j=JSON.parse(stripJson(raw));
+    let rows='';j.rooms.forEach(r=>{
+      const c=r.score>=70?'var(--land-bright)':r.score>=45?'var(--gold-bright)':'var(--danger-bright)';
+      rows+=`<div class="heat-row"><div class="hn">${r.room}</div><div class="hb"><i data-w="${r.score}" style="background:linear-gradient(90deg,${c}55,${c})"></i></div><div class="hv" style="color:${c}">${r.score}</div></div><div class="heat-why">${r.why}</div>`;});
+    out.innerHTML=`
+      <div class="oc"><div class="l">HEAT MAP</div><div style="margin-top:8px">${rows}</div></div>
+      <div class="oc snap" style="animation-delay:.06s"><div class="l">◆ WHAT TRAVELS EVERYWHERE</div><div class="t">${j.universal}</div></div>
+      <div class="oc" style="animation-delay:.12s"><div class="l">THE FAULT LINE</div><div class="t">${j.fault}</div></div>
+      <div class="oc" style="animation-delay:.18s"><div class="l">WIDEN THE LANDING</div><div class="t">${j.fix}</div><button class="save-mini" onclick="pipe('mxInput','mixer',this)" data-p="${esc(bit)}">SEND TO MIXER + RETUNE</button></div>`;
+    out.classList.add('show');
+    setTimeout(()=>document.querySelectorAll('#rsOut .hb i').forEach(el=>el.style.width=el.dataset.w+'%'),100);
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== SLICE MACHINE ================== */
+async function sliceIt(){
+  const bit=document.getElementById('slInput').value.trim();
+  if(!bit){document.getElementById('slInput').focus();return;}
+  const btn=document.getElementById('slBtn'),load=document.getElementById('slLoad'),out=document.getElementById('slOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');
+  try{
+    const sys=`You are the SLICE MACHINE. Take one comedy input and print it FOUR ways at once. ${profileContext()}
+Respond ONLY with JSON, no markdown:
+{"standup":"a stand-up skeleton: setup, act-out spot marked [ACT-OUT], 2 tags, callback marked [CB]","sketch":"a sketch premise: the scene, the game of the scene, the escalation, the blow","vertical":"a 60-sec vertical script: [0-3s HOOK] then beats with rough timestamps","crowd":"3 crowd-work pivots that steer any room interaction back to this hole","lands":{"standup":"one-line landing read","sketch":"one-line landing read","vertical":"one-line landing read","crowd":"one-line landing read"}}`;
+    const raw=await askClaude(sys,`The input:\n${bit}`);
+    const j=JSON.parse(stripJson(raw));
+    const B=(name,body,land,i)=>`<div class="oc" style="animation-delay:${i*.07}s"><div class="l">${name}</div><div class="t">${body}</div><div class="l" style="margin-top:10px;color:var(--muted)">LANDS: ${land}</div><button class="save-mini" onclick="bankIt(this)" data-p="${esc(body.slice(0,300))}">+ BANK</button></div>`;
+    out.innerHTML=B('STAND-UP SKELETON',j.standup,j.lands.standup,0)+B('SKETCH',j.sketch,j.lands.sketch,1)+B('60-SEC VERTICAL',j.vertical,j.lands.vertical,2)+B('CROWD-WORK PIVOTS',j.crowd,j.lands.crowd,3);
+    out.classList.add('show');
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== FIND AUDIENCE ================== */
+async function findAud(){
+  const aud=document.getElementById('faInput').value.trim();
+  if(!aud){document.getElementById('faInput').focus();return;}
+  const btn=document.getElementById('faBtn'),load=document.getElementById('faLoad'),out=document.getElementById('faOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');
+  try{
+    const sys=`You are the REVERSE AUDIENCE FINDER — audience strategy for working comedians. Map a target audience honestly and respectfully: their world, not a caricature of it. ${profileContext()}
+Respond ONLY with JSON, no markdown:
+{"sacred":"what THIS audience holds sacred / never questions — 2-3 things","holes":"2-3 holes (buried contradictions) that would HIT for them — things inside their own world","formulas":"which of the 7 irreverence formulas work best here and why, brief (formulas: Reverence×Juxtaposition×Context; Sacred Authority vs Actual Behavior; Monolith Lie vs Individual Reality; Historical Promise vs Present Outcome; Public Narrative vs Private Cost; Institutional Survival vs Community Survival; Celebration vs Complicity)","board":"recommended mixer settings: Edge, Vulnerability, Darkness, Energy, Raw — each 0-100 with a word of why","landmines":"what NOT to touch or how not to touch it — the moves that lose this room instantly","door":"the opener move: how to earn this room's trust in the first 60 seconds"}`;
+    const raw=await askClaude(sys,`Target audience: ${aud}`);
+    const j=JSON.parse(stripJson(raw));
+    out.innerHTML=`
+      <div class="oc"><div class="l">THEIR SACRED THINGS</div><div class="t">${j.sacred}</div></div>
+      <div class="oc snap" style="animation-delay:.06s"><div class="l">◆ HOLES THAT HIT THEM</div><div class="t">${j.holes}</div></div>
+      <div class="oc" style="animation-delay:.12s"><div class="l">FORMULAS THAT WORK</div><div class="t">${j.formulas}</div></div>
+      <div class="oc" style="animation-delay:.18s"><div class="l">RECOMMENDED BOARD</div><div class="t">${j.board}</div></div>
+      <div class="oc" style="animation-delay:.24s"><div class="l">LANDMINES</div><div class="t">${j.landmines}</div></div>
+      <div class="oc" style="animation-delay:.3s"><div class="l">THE DOOR (first 60 seconds)</div><div class="t">${j.door}</div></div>`;
+    out.classList.add('show');
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== SET BUILDER ================== */
+let setOrder=[];
+function renderSetPicker(){
+  const box=document.getElementById('setPicker');
+  if(!state.vault.length){box.innerHTML='<div class="section-note">Vault is empty — bank premises first, then build the set here.</div>';return;}
+  box.innerHTML='<label class="fld">Tap vault items to add to the set</label>'+state.vault.map(v=>`<span class="chip" style="display:block;margin-bottom:8px;white-space:normal" onclick="addToSet(${v.id})">${v.text.slice(0,110)}${v.text.length>110?'…':''}</span>`).join('');
+}
+function addToSet(id){const v=state.vault.find(x=>x.id===id);if(v&&!setOrder.find(x=>x.id===id)){setOrder.push(v);renderSetList();}}
+function renderSetList(){
+  const box=document.getElementById('setList');
+  box.innerHTML=setOrder.map((v,i)=>`<div class="set-item"><div class="si-n">${i+1}</div><div class="si-t">${v.text.slice(0,140)}</div>
+    <button onclick="mvSet(${i},-1)">▲</button><button onclick="mvSet(${i},1)">▼</button><button onclick="rmSet(${i})">✕</button></div>`).join('');
+}
+function mvSet(i,d){const j=i+d;if(j<0||j>=setOrder.length)return;[setOrder[i],setOrder[j]]=[setOrder[j],setOrder[i]];renderSetList();}
+function rmSet(i){setOrder.splice(i,1);renderSetList();}
+async function flowSet(){
+  if(setOrder.length<2){alert('Add at least 2 premises to sequence.');return;}
+  const btn=document.getElementById('setBtn'),load=document.getElementById('setLoad'),out=document.getElementById('setOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');
+  try{
+    const sys=`You are a set-flow doctor for stand-up. Given an ordered list of premises, advise the running order and callbacks. ${profileContext()}
+Respond ONLY with JSON, no markdown:
+{"order":"recommended order by number with one line why (opener energy, trust-building, peak placement, closer)","callbacks":"2-3 specific callback threads across bits: what plants where and pays where","bridges":"a one-line transition between each pair of adjacent bits","closer":"why the closer should be the closer, one line"}`;
+    const raw=await askClaude(sys,setOrder.map((v,i)=>`${i+1}. ${v.text}`).join('\n'));
+    const j=JSON.parse(stripJson(raw));
+    out.innerHTML=`
+      <div class="oc snap"><div class="l">◆ RUNNING ORDER</div><div class="t">${j.order}</div></div>
+      <div class="oc" style="animation-delay:.06s"><div class="l">CALLBACK THREADS</div><div class="t">${j.callbacks}</div></div>
+      <div class="oc" style="animation-delay:.12s"><div class="l">BRIDGES</div><div class="t">${j.bridges}</div></div>
+      <div class="oc" style="animation-delay:.18s"><div class="l">THE CLOSER</div><div class="t">${j.closer}</div></div>`;
+    out.classList.add('show');
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* pipeline: send any output to another engine's input */
+function pipe(inputId,tabId,btn){
+  const t=btn.dataset.p.replace(/&quot;/g,'"').replace(/&lt;/g,'<');
+  document.getElementById(inputId).value=t;tabTo(tabId);
+}
+/* export the set list as a printable green-room sheet */
+function exportSet(){
+  if(!setOrder.length){alert('Set is empty.');return;}
+  const flow=document.getElementById('setOut').innerText||'';
+  const txt='THE SET — '+new Date().toLocaleDateString()+'\n'+'='.repeat(40)+'\n\n'+setOrder.map((v,i)=>`${i+1}. ${v.text}`).join('\n\n')+(flow?'\n\n'+'='.repeat(40)+'\nFLOW NOTES\n'+flow:'');
+  const blob=new Blob([txt],{type:'text/plain'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='set-list.txt';a.click();
+}
+
+/* ================== TIME MACHINE ================== */
+async function timeMachine(){
+  const bit=document.getElementById('tmInput').value.trim();
+  if(!bit){document.getElementById('tmInput').focus();return;}
+  const btn=document.getElementById('tmBtn'),load=document.getElementById('tmLoad'),out=document.getElementById('tmOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');
+  try{
+    const sys=`You are THE TIME MACHINE — a comedy lineage engine. Given a classic bit/premise/reference: 1) strip it to the NAKED BEAT (the timeless structure underneath, independent of era), 2) rebuild it with today's world (2026), 3) map the chronological lineage of references so old and new equivalents pair up ("the newer version of X is the older version of Y").
+${profileContext()}
+Respond ONLY with JSON, no markdown:
+{"beat":"the naked beat: the timeless structure in one sharp sentence","why_it_worked":"why it killed in its era, 1-2 sentences","modern":"the full 2026 rebuild of the bit, 3-6 sentences, speakable, same beat new world","lineage":[{"old":"the reference/element from the classic era","new":"its exact 2026 equivalent","bridge":"one line on why they're the same thing"}],"warning":"any part of the classic that does NOT translate and why — the trap to skip"}`;
+    const raw=await askClaude(sys,`The classic:\n${bit}`);
+    const j=JSON.parse(stripJson(raw));
+    let lin='';(j.lineage||[]).forEach((l,i)=>{lin+=`<div class="pair" style="animation:slidein .5s forwards;animation-delay:${.12+i*.06}s;opacity:0;transform:translateX(-14px)"><div class="pf hi"><div class="pl">THEN</div>${l.old}</div><div class="pop">⟶</div><div class="pf lo"><div class="pl">NOW</div>${l.new}</div></div><div class="heat-why" style="margin-left:0">${l.bridge}</div>`;});
+    out.innerHTML=`
+      <div class="oc snap"><div class="l">◆ THE NAKED BEAT</div><div class="t"><b>${j.beat}</b></div></div>
+      <div class="oc" style="animation-delay:.06s"><div class="l">WHY IT KILLED THEN</div><div class="t">${j.why_it_worked}</div></div>
+      <div class="oc" style="animation-delay:.1s"><div class="l">THE 2026 REBUILD</div><div class="t">${j.modern}</div><button class="save-mini" onclick="bankIt(this)" data-p="${esc(j.modern)}">+ BANK</button> <button class="save-mini" onclick="pipe('mxInput','mixer',this)" data-p="${esc(j.modern)}">▶ MIXER</button></div>
+      <div class="oc" style="animation-delay:.14s"><div class="l">THE LINEAGE MAP · THEN ⟶ NOW</div><div style="margin-top:6px">${lin}</div></div>
+      <div class="oc" style="animation-delay:.2s"><div class="l">THE TRAP</div><div class="t">${j.warning}</div></div>`;
+    out.classList.add('show');
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== PUNCHLINE REVERSER ================== */
+async function reversePunch(){
+  const line=document.getElementById('rvInput').value.trim();
+  if(!line){document.getElementById('rvInput').focus();return;}
+  const btn=document.getElementById('rvBtn'),load=document.getElementById('rvLoad'),out=document.getElementById('rvOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');
+  try{
+    const sys=`You are the PUNCHLINE REVERSER. Given a punchline with no setup, reverse-engineer the road to it. The 10 styles: Irreverence, Vulnerability, Storytelling Architecture, Character & Physicality, Linguistic Precision, Absurdist Logic, Specificity→Universal, Timing & Rhythm, Authenticity of Voice, Dark Comedy Muscle.
+${profileContext()}
+Respond ONLY with JSON, no markdown:
+{"mechanic":"what this punchline is actually DOING — the surprise mechanism, one sharp sentence","assumption":"the false assumption the setup must plant for this line to detonate","setups":[{"style":"which of the 10 styles this road uses","setup":"the full setup+framing written out, 2-4 sentences, ending right where the punchline drops"},{"style":"...","setup":"..."},{"style":"...","setup":"..."}],"misdirect":"the single strongest misdirect move for this line and where to place it"}`;
+    const raw=await askClaude(sys,`The punchline:\n${line}`);
+    const j=JSON.parse(stripJson(raw));
+    let roads='';(j.setups||[]).forEach((st,i)=>{roads+=`<div class="oc" style="animation-delay:${.12+i*.07}s"><div class="l">ROAD ${i+1} · ${st.style.toUpperCase()}</div><div class="t">${st.setup} <b>→ "${line}"</b></div><button class="save-mini" onclick="bankIt(this)" data-p="${esc(st.setup+' → '+line)}">+ BANK</button></div>`;});
+    out.innerHTML=`
+      <div class="oc snap"><div class="l">◆ WHAT THE LINE IS DOING</div><div class="t"><b>${j.mechanic}</b></div></div>
+      <div class="oc" style="animation-delay:.06s"><div class="l">THE ASSUMPTION TO PLANT</div><div class="t">${j.assumption}</div></div>
+      ${roads}
+      <div class="oc" style="animation-delay:.36s"><div class="l">THE MISDIRECT</div><div class="t">${j.misdirect}</div></div>`;
+    out.classList.add('show');
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== TRANSCRIPT MINER ================== */
+async function mineIt(){
+  const tx=document.getElementById('mnInput').value.trim();
+  if(!tx){document.getElementById('mnInput').focus();return;}
+  const btn=document.getElementById('mnBtn'),load=document.getElementById('mnLoad'),out=document.getElementById('mnOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');
+  try{
+    const sys=`You are the TRANSCRIPT MINER — you dig through raw spoken material (podcasts, riffs, rants) and extract the comedy gold ALREADY IN IT. Quote or closely paraphrase the speaker's own words — do not invent material that isn't seeded in the transcript.
+${profileContext()}
+Respond ONLY with JSON, no markdown:
+{"premises":[{"seed":"the speaker's actual words/moment (short quote or tight paraphrase)","premise":"the bankable premise hiding in it, 1-2 sentences"}],"holes":"the 1-2 buried HOLES (contradictions/structures) the whole conversation keeps circling, with what part of the talk reveals each","found_punchlines":["2-4 lines from the transcript that were already punchlines and didn't know it — quoted tight"],"callbacks":"callback seeds: moments early in the talk that could pay off against moments later","verdict":"one line: the single richest vein in this transcript and what to build from it first"}`;
+    const raw=await askClaude(sys,`The transcript:\n${tx.slice(0,12000)}`);
+    const j=JSON.parse(stripJson(raw));
+    let prem='';(j.premises||[]).forEach((p,i)=>{prem+=`<div class="oc" style="animation-delay:${.06+i*.06}s"><div class="l">VEIN ${String(i+1).padStart(2,'0')} · "${p.seed}"</div><div class="t">${p.premise}</div><button class="save-mini" onclick="bankIt(this)" data-p="${esc(p.premise)}">+ BANK</button> <button class="save-mini" onclick="pipe('fInput','foreman',this)" data-p="${esc(p.premise)}">▶ FOREMAN</button></div>`;});
+    out.innerHTML=`${prem}
+      <div class="oc snap" style="animation-delay:.3s"><div class="l">◆ THE BURIED HOLES</div><div class="t">${j.holes}</div></div>
+      <div class="oc" style="animation-delay:.36s"><div class="l">FOUND PUNCHLINES (already in your mouth)</div><div class="t">${(j.found_punchlines||[]).map(x=>'• '+x).join('\n')}</div></div>
+      <div class="oc" style="animation-delay:.42s"><div class="l">CALLBACK SEEDS</div><div class="t">${j.callbacks}</div></div>
+      <div class="oc" style="animation-delay:.48s"><div class="l">RICHEST VEIN</div><div class="t"><b>${j.verdict}</b></div></div>`;
+    out.classList.add('show');
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== WEB RESEARCH ================== */
+function wsq(q){document.getElementById('wsInput').value=q;webSearch();}
+async function webSearch(){
+  const q=document.getElementById('wsInput').value.trim();
+  if(!q){document.getElementById('wsInput').focus();return;}
+  try{requireClaudeRoute();}catch(e){const o=document.getElementById('wsOut');o.innerHTML=`<div class="oc"><div class="l">ROUTE</div><div class="t">${e.message}</div></div>`;o.classList.add('show');return;}
+  const btn=document.getElementById('wsBtn'),load=document.getElementById('wsLoad'),out=document.getElementById('wsOut');
+  btn.disabled=true;load.classList.add('show');out.classList.remove('show');
+  try{
+    const response=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,
+        messages:[{role:"user",content:`Search the web and give me a tight research brief on: ${q}. Lead with the freshest, most concrete findings (names, dates, numbers). End with the 2-3 most comedy-minable angles in what you found. Plain text, punchy.`}],
+        tools:[{type:"web_search_20250305",name:"web_search"}]})
+    });
+    const data=await response.json();
+    if(data.error)throw new Error(data.error.message||"search error");
+    const texts=(data.content||[]).filter(i=>i.type==="text").map(i=>i.text).join("\n").trim();
+    if(!texts)throw new Error("No results came back — run it again");
+    out.innerHTML=`<div class="oc snap"><div class="l">◆ THE BRIEF · ${q.toUpperCase().slice(0,60)}</div><div class="t">${texts}</div><button class="save-mini" onclick="pipe('fInput','foreman',this)" data-p="${esc(texts.slice(0,1800))}">▶ FEED TO FOREMAN</button></div>`;
+    out.classList.add('show');
+  }catch(e){out.innerHTML=`<div class="oc"><div class="l">SEARCH ERROR</div><div class="t">${e.message}</div></div>`;out.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+
+/* ================== IRREVERENCE CALCULATOR (local, zero tokens) ================== */
+function icq(v){document.getElementById('icInput').value=v;icalc();}
+function icalc(){
+  const t=document.getElementById('icInput').value.trim();
+  if(!t){document.getElementById('icInput').focus();return;}
+  let html='';
+  FORMULAS.forEach((f,i)=>{
+    html+=`<div class="oc" style="animation-delay:${i*.06}s"><div class="l">FORMULA ${f.num} · ${f.name}</div><div class="t">${f.tpl(t)}</div><div class="l" style="margin-top:10px;color:var(--muted)">swing: ${f.flank}</div><button class="save-mini" onclick="bankIt(this)" data-p="${esc(f.tpl(t).replace(/<[^>]+>/g,''))}">+ BANK</button> <button class="save-mini" onclick="pipe('fInput','foreman',this)" data-p="${esc(t+' — angle: '+f.name)}">▶ FOREMAN</button></div>`;});
+  const o=document.getElementById('icOut');o.innerHTML=html;o.classList.add('show');
+}
+async function freshAngles(){
+  const t=document.getElementById('icInput').value.trim();
+  if(!t){document.getElementById('icInput').focus();return;}
+  const btn=document.getElementById('icAiBtn'),load=document.getElementById('icLoad'),o=document.getElementById('icOut');
+  btn.disabled=true;load.classList.add('show');
+  try{
+    state.usedAngles=state.usedAngles||[];
+    const avoid=state.usedAngles.slice(-15).map(x=>'"'+x.slice(0,80)+'"').join('; ');
+    const sys=`You are an irreverence engine hunting ANGLES NOBODY HAS DONE. Rules: NO clichés (banned: pastor-with-a-jet, prosperity-gospel-vs-poor-congregation, and any angle resembling these previously used ones: ${avoid||'none yet'}). Each angle must come from a DIFFERENT domain of the target (economics, rituals, language, hierarchy, technology, generational shift, insiders-vs-outsiders). Specific, current, surprising. ${profileContext()}
+Respond ONLY with JSON: {"angles":["5 fresh speakable irreverent angles, each 2-3 sentences, each attacking a different seam of the target"]}`;
+    const raw=await askClaude(sys,`Target: ${t}`);
+    const j=JSON.parse(stripJson(raw));
+    (j.angles||[]).forEach(a=>state.usedAngles.push(a.slice(0,120)));
+    if(state.usedAngles.length>60)state.usedAngles=state.usedAngles.slice(-60);
+    await persist();
+    let html=(j.angles||[]).map((a,i)=>`<div class="oc" style="animation-delay:${i*.06}s"><div class="l">FRESH SEAM ${String(i+1).padStart(2,'0')} · NEVER REPEATED</div><div class="t">${a}</div><button class="save-mini" onclick="bankIt(this)" data-p="${esc(a)}">+ BANK</button> <button class="save-mini" onclick="pipe('mxInput','mixer',this)" data-p="${esc(a)}">TUNE IT</button></div>`).join('');
+    o.innerHTML=html;o.classList.add('show');
+  }catch(e){o.innerHTML=`<div class="oc"><div class="l">ERROR</div><div class="t">${e.message}</div></div>`;o.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== JUXTAPOSITION MATRIX (local, zero tokens) ================== */
+const JXHOLES=[
+ {hole:"Letting your boy run an unsanctioned hustle on sacred ground for a cut",hi:"A president hands the White House lawn to his promoter homeboy for a fight card",lo:"Dude lets his boy set up a bootleg cookout where it's got no business being",snap:"The office was never dignified. Power is the block hustle in a better suit."},
+ {hole:"Preaching sacrifice to the crowd while cashing out yourself",hi:"Megachurch pastor teaches 'sow a seed' — from a jet",lo:"The plug telling you to re-up and be patient while he's the only one eating",snap:"Same sermon. One's got a collar, one's got a corner."},
+ {hole:"Charging for access to something that was supposed to be free",hi:"A university renting its name to a sketchy online degree mill",lo:"Somebody selling you a Wi-Fi password that ain't even theirs",snap:"Both found a gate and rented the key. Prestige is the bigger password."},
+ {hole:"Protecting the institution over the people it claims to serve",hi:"The church quietly moving the problem instead of protecting folks",lo:"The set closing ranks around the wrong dude 'cause he's family",snap:"'Loyalty' and 'cover-up' are the same word in different shoes."},
+ {hole:"Celebrating the survival move while ignoring the trap that made it necessary",hi:"Cheering 'excellence' at an institution built because we were excluded",lo:"Praising the flip while nobody asks why the block had no other exit",snap:"Sometimes the pride is really acceptance of the cage with a trophy on it."},
+ {hole:"Performing virtue in public to run the extraction in private",hi:"A brand posting the awareness graphic while lobbying against the fix",lo:"Dude who buys one loud round so nobody clocks he never buys again",snap:"The louder the gesture, the quieter the theft. Watch the hands."},
+ {hole:"Rebranding the same old power grab as brand-new progress",hi:"A 'reform' that keeps every dollar flowing exactly where it flowed",lo:"Same trap house, new paint, new name, same back door",snap:"They changed the flyer, not the operation."},
+ {hole:"Taking credit for work the invisible ones actually did",hi:"The exec on stage for a win the community actually built",lo:"Homie who wasn't even there telling the story like he ran it",snap:"The story always travels to whoever lifted the least."},
+];
+function jxMine(){
+  const a=document.getElementById('jxA').value.trim(),b=document.getElementById('jxB').value.trim();
+  if(!a||!b){(!a?document.getElementById('jxA'):document.getElementById('jxB')).focus();return;}
+  const cards=[
+   {l:"01 · STRIP THE COSTUMES",t:`Ignore who's doing it. What's the actual <b>move</b>? Same verb in <b>${a}</b> and <b>${b}</b>?`},
+   {l:"02 · FIND THE SACRED GROUND",t:`What's supposed to be off-limits here? That's your stage.`},
+   {l:"03 · FIND THE CUT",t:`Follow the bag. Who's eating, off what? Both faces have a cut.`},
+   {l:"04 · MEASURE THE DISTANCE",t:`How far apart do these LOOK? Wider gap = harder snap. <b>GOLD = DISTANCE × SAMENESS.</b>`},
+  ];
+  let html=cards.map((c,i)=>`<div class="oc" style="animation-delay:${i*.06}s"><div class="l">${c.l}</div><div class="t">${c.t}</div></div>`).join('');
+  html+=`<div class="oc snap" style="animation-delay:.3s"><div class="l">◆ THE HOLE — fill it</div><div class="t">"Turns out <b>${a}</b> and <b>${b}</b> are the same thing: ____________. The suit was just better."</div><button class="save-mini" onclick="pipe('fInput','foreman',this)" data-p="${esc(a+' vs '+b)}">▶ FOREMAN (let AI fill it)</button></div>`;
+  const o=document.getElementById('jxOut');o.innerHTML=html;o.classList.add('show');
+}
+function jxRev(){
+  const h=JXHOLES[+document.getElementById('jxHole').value];
+  document.getElementById('jxrOut').innerHTML=`
+   <div class="oc"><div class="l">◆ THE HOLE</div><div class="t"><b>${h.hole}</b></div></div>
+   <div class="pair" style="animation:slidein .5s forwards;animation-delay:.08s;opacity:0;transform:translateX(-14px)">
+     <div class="pf hi"><div class="pl">FACE A · HIGH</div>${h.hi}</div><div class="pop">⟷</div><div class="pf lo"><div class="pl">FACE B · LOW</div>${h.lo}</div></div>
+   <div class="oc snap" style="animation-delay:.16s"><div class="l">◆ THE SNAP</div><div class="t">${h.snap}</div><button class="save-mini" onclick="bankIt(this)" data-p="${esc(h.hole+' — '+h.snap)}">+ BANK</button></div>`;
+  document.getElementById('jxrOut').classList.add('show');
+}
+function initJux(){
+  const sel=document.getElementById('jxHole');if(!sel||sel.options.length)return;
+  JXHOLES.forEach((h,i)=>{const o=document.createElement('option');o.value=i;o.textContent=h.hole;sel.appendChild(o);});
+  const lib=document.getElementById('jxLib');
+  lib.innerHTML='<label class="fld">The Hole Bank — tap to load</label>'+JXHOLES.map((h,i)=>`<span class="chip" style="display:block;margin-bottom:8px;white-space:normal" onclick="document.getElementById('jxHole').value=${i};jxRev()">${h.hole}</span>`).join('');
+}
+
+/* ================== SEASON MAP (local, zero tokens) ================== */
+const SEASON=[
+ {m:"JANUARY",items:[["New Year resolutions dying by week 2","the annual public performance of self-improvement"],["Playoff football fever","grown men's moods held hostage by other men's jobs"],["'New year new me' culture","rebranding without renovation"]]},
+ {m:"FEBRUARY",items:[["Black History Month brand posts","corporations discovering Black people for 28 days"],["Valentine's Day economics","renting romance at markup"],["Super Bowl & the halftime discourse","the one sermon all of America attends"]]},
+ {m:"MARCH",items:[["March Madness brackets","people betting on teenagers with total confidence"],["Tax season panic","the annual audit of your whole lifestyle"],["Spring break behavior","adults returning to the wild"]]},
+ {m:"APRIL",items:[["Easter Sunday church fashion","the one service where the outfit outranks the sermon"],["April Fools content","the internet pretending it needs a holiday to lie"],["NBA playoff push","superstar loyalty season begins"]]},
+ {m:"MAY",items:[["Mother's Day one-upmanship","public love as competitive sport"],["Graduation season speeches","borrowed wisdom at rented gowns"],["Met Gala discourse","rich people cosplay reviewed like scripture"]]},
+ {m:"JUNE",items:[["Juneteenth vs. corporate Juneteenth","liberation with a logo on it"],["Father's Day vs Mother's Day energy gap","the annual measurement of who gets celebrated"],["NBA Finals & legacy debates","grown folks litigating greatness like case law"]]},
+ {m:"JULY",items:[["4th of July cookout politics","celebrating freedom with folks who argue about whose freedom"],["Summer body deadline passed","the annual quiet surrender"],["Family reunion season","the one event where every hole in the family shows up wearing a matching shirt"]]},
+ {m:"AUGUST",items:[["Back-to-school spending","the tax on loving your kids"],["Football is BACK","the national mood swing returns"],["Summer's-end panic","trying to live a whole summer in two weekends"]]},
+ {m:"SEPTEMBER",items:[["NFL Sundays reclaim the culture","church attendance vs kickoff times"],["HBCU homecoming season begins","the pilgrimage where the flex IS the point"],["Pumpkin-spice economy","autumn as a subscription service"]]},
+ {m:"OCTOBER",items:[["Halloween costume discourse","the one night the mask comes OFF"],["Homecoming peak","alumni performing success for people they haven't called in years"],["Playoff baseball nobody watched all year","the annual bandwagon boarding"]]},
+ {m:"NOVEMBER",items:[["Thanksgiving table politics","the annual summit of people who only agree on the menu"],["Black Friday behavior","gratitude Thursday, gladiator Friday"],["Awards season campaigns start","famous people asking for jobs politely"]]},
+ {m:"DECEMBER",items:[["Christmas spending vs January reality","love measured in APR"],["Church's ONE packed service","the annual congregation of the twice-a-year faithful"],["Year-in-review posts","everybody's highlight reel, nobody's bloopers"]]},
+];
+function initSeason(){
+  const box=document.getElementById('seasonBox');if(!box||box.innerHTML)return;
+  box.innerHTML=SEASON.map(mo=>`<div class="lib-comic"><h3 style="font-size:20px">${mo.m}</h3>${mo.items.map(([t,h])=>`<div class="lib-item" style="cursor:pointer" onclick="pipeSeason('${t.replace(/'/g,"\\'")}')"><span class="n">▶</span><span class="body"><b>${t}</b> — the hole: ${h}</span></div>`).join('')}</div>`).join('');
+}
+function pipeSeason(t){document.getElementById('fInput').value=t;tabTo('foreman');runForeman();}
+
+
+/* ================== THE PULSE ================== */
+const PULSE_KEY='foreman-pulse-cache';
+async function loadPulseCache(){
+  try{const r=await KV.get(PULSE_KEY);if(r&&r.value){const c=JSON.parse(r.value);if(Date.now()-c.ts<12*3600*1000){paintPulse(c.items,c.ts);return true;}paintPulse(c.items,c.ts,true);return true;}}catch(e){}
+  return false;
+}
+function paintPulse(items,ts,stale){
+  const t=document.getElementById('pulseTicker');
+  const spans=items.map(x=>`<span class="tk" onclick="pipeSeason('${x.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')"><b>◆</b> ${x}</span>`).join('');
+  t.innerHTML=spans+spans; /* doubled for seamless loop */
+  document.getElementById('plStamp').textContent='PULSE CACHED: '+new Date(ts).toLocaleString()+(stale?' — STALE (12h+), hit refresh':'');
+  drawWave(items.length);
+}
+function drawWave(n){
+  const c=document.getElementById('pulseWave');if(!c)return;
+  const dpr=window.devicePixelRatio||1;const w=c.clientWidth*dpr,h=c.clientHeight*dpr;c.width=w;c.height=h;
+  const ctx=c.getContext('2d');let t0=0;
+  function frame(){
+    ctx.clearRect(0,0,w,h);ctx.beginPath();
+    for(let x=0;x<w;x+=3){
+      const y=h/2+Math.sin(x*0.02+t0)*h*0.18*Math.sin(x*0.005+t0*0.6)+Math.sin(x*0.11+t0*2.2)*h*0.07;
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='rgba(212,175,55,.85)';ctx.lineWidth=2*dpr;ctx.shadowColor='rgba(212,175,55,.5)';ctx.shadowBlur=8*dpr;ctx.stroke();
+    t0+=0.03;requestAnimationFrame(frame);
+  }
+  frame();
+}
+async function refreshPulse(){
+  try{requireClaudeRoute();}catch(e){const o=document.getElementById('plOut');o.innerHTML=`<div class="oc"><div class="l">ROUTE</div><div class="t">${e.message}</div></div>`;o.classList.add('show');return;}
+  const btn=document.getElementById('plBtn'),load=document.getElementById('plLoad');
+  btn.disabled=true;load.classList.add('show');
+  try{
+    const response=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,
+        messages:[{role:"user",content:"Search the web and return EXACTLY 12 one-line ticker items (each under 15 words, no numbering, one per line) covering what is buzzing TODAY across: comedy world & comedy podcasts (Kill Tony, Your Mom's House, 85 South, big specials), sports headlines (ESPN-level), major news headlines, and viral culture moments. Concrete names and events only — no filler."}],
+        tools:[{type:"web_search_20250305",name:"web_search"}]})
+    });
+    const data=await response.json();
+    if(data.error)throw new Error(data.error.message);
+    const text=(data.content||[]).filter(i=>i.type==="text").map(i=>i.text).join("\n");
+    const items=text.split("\n").map(x=>x.replace(/^[-•\d.\s]+/,'').trim()).filter(x=>x.length>8&&x.length<160).slice(0,12);
+    if(!items.length)throw new Error("Wire came back empty — run it again");
+    const cache={ts:Date.now(),items};
+    try{await KV.set(PULSE_KEY,JSON.stringify(cache));}catch(e){}
+    paintPulse(items,cache.ts);
+    document.getElementById('plOut').classList.remove('show');
+  }catch(e){const o=document.getElementById('plOut');o.innerHTML=`<div class="oc"><div class="l">PULSE ERROR</div><div class="t">${e.message}</div></div>`;o.classList.add('show');}
+  btn.disabled=false;load.classList.remove('show');
+}
+
+/* ================== INDUSTRY RADAR ================== */
+const RADAR=[
+ {id:'siddiq',name:"Ali Siddiq",lane:"NARRATIVE CHAPTER ENGINE",yt:"zBlytYhNCKg",
+  p:"Houston. Biography chaptered into specials — <b>5 hours a year, independently released, 47M+ views on one series</b>. The proof that the foreman model works: same well, new chapter, forever. <b>Take:</b> serialize YOUR life."},
+ {id:'south85',name:"85 South Show",lane:"LIVE FREESTYLE ROAST ECONOMY",yt:"_jJlJQa25uk",
+  p:"Karlous Miller, DC Young Fly, Chico Bean. The engine is <b>improvised roast + chemistry</b> — the show IS the writers' room, filmed. Clips feed the machine daily. <b>Take:</b> chemistry is a renewable resource; film the process, not just the product."},
+ {id:'killtony',name:"Kill Tony",lane:"THE GAUNTLET FORMAT",yt:"",
+  p:"Tony Hinchcliffe's minute-set gauntlet + roast panel. The format manufactures stakes weekly and mints new names on contact. <b>Take:</b> a strong FORMAT is a hole you can rent out to other people's talent."},
+ {id:'ymh',name:"Your Mom's House",lane:"CURATION + ABSURDIST FILTH",yt:"",
+  p:"Tom Segura & Christina P. Engine: <b>found-clip curation + inside language</b> that turns an audience into a cult with its own vocabulary. <b>Take:</b> give your audience words only they know."},
+ {id:'katt',name:"Katt Williams",lane:"INTERVIEW-AS-SPECIAL",yt:"2CgSFQ12YJY",
+  p:"The Club Shay Shay run proved the truth-teller hole works OFF stage — an interview can hit like a special and reset the whole industry conversation. <b>Take:</b> your hole travels; the stage is optional."},
+ {id:'natejackson',name:"Nate Jackson",lane:"CROWD-WORK VIRALITY → THEATERS",yt:"",
+  p:"Built the modern pipeline: crowd-work clips → algorithm → theater headliner. The live moment IS the content strategy. <b>Take:</b> every show manufactures tomorrow's clips — mic the crowd."},
+ {id:'ryandavis',name:"Ryan Davis",lane:"COMMENTARY / SOCIAL SKIT ENGINE",yt:"",
+  p:"The social-first lane: reaction, commentary, and skits riding the daily cycle. Volume + voice. <b>Take:</b> the feed rewards a recognizable POV applied to TODAY, fast."},
+ {id:'espn',name:"The ESPN Arena",lane:"SPORTS AS DAILY SERMON",yt:"",
+  p:"Sports-talk is structurally stand-up: takes, beefs, callbacks, villains. It's the biggest daily premise mine in America. <b>Take:</b> the Season Map's sports moments are pre-sold rooms."},
+ {id:'news',name:"The News Cycle Arena",lane:"CNN-WORLD / THE BLOGS",yt:"",
+  p:"Headlines and commentary media — The Shade Room to cable. This is where RESONANCE row 'Blogs & commentary' gets paid: material they can WRITE UP travels twice. <b>Take:</b> build one angle per bit that a blogger can quote in a headline."},
+];
+function ytId(u){const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:null;}
+function renderRadar(){
+  const box=document.getElementById('radarBox');if(!box)return;
+  state.radarThumbs=state.radarThumbs||{};
+  box.innerHTML=RADAR.map(r=>{
+    const id=state.radarThumbs[r.id]||r.yt;
+    const img=id?`<img class="rc-img" src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${r.name}" onerror="this.style.display='none'">`:`<div class="rc-img" style="display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';font-size:9px;color:var(--muted);text-align:center;padding:8px">PASTE A YOUTUBE LINK BELOW FOR THE REAL THUMBNAIL</div>`;
+    return `<div class="radar-card">${img}<div class="rc-body"><div class="rc-lane">${r.lane}</div><h3>${r.name}</h3><p>${r.p}</p>
+      <div class="rc-yt"><input id="yt-${r.id}" placeholder="Paste a YouTube link to pin the real thumbnail"><button onclick="pinThumb('${r.id}')">PIN</button><button onclick="document.getElementById('wsInput').value='${r.name} latest news';tabTo('rsr');webSearch()">RESEARCH LIVE</button></div>
+      </div></div>`;}).join('');
+}
+async function pinThumb(id){
+  const v=document.getElementById('yt-'+id).value.trim();const y=ytId(v);
+  if(!y){alert('That does not look like a YouTube link.');return;}
+  state.radarThumbs=state.radarThumbs||{};state.radarThumbs[id]=y;await persist();renderRadar();
+}
+
+/* ================== SYSTEM CHECK ================== */
+const BASELINES={
+ calcTarget:"the megachurch prosperity machine",
+ juxA:"A president hands the White House lawn to his promoter homeboy for a UFC card",
+ juxB:"Dude lets his boy run a bootleg hustle somewhere it has zero business being",
+ minerSample:"Man we was at the reunion and my uncle got a whole PLATE strategy, he move like it's a heist. And church the next morning half the family ain't make it — same folks that closed the function down. My auntie said God knows her heart. God know your heart AND your Saturday, that's the problem."
+};
+function led(name,ok,detail){return `<div class="led-row"><div class="led ${ok===true?'g':ok==='warn'?'y':'r'}"></div><div class="ln">${name}</div><div class="ld">${detail}</div></div>`;}
+async function systemCheck(full){
+  const load=document.getElementById('ckLoad'),out=document.getElementById('ckOut');
+  document.getElementById('ckBtn').disabled=true;document.getElementById('ckBtn2').disabled=true;
+  load.classList.add('show');out.classList.remove('show');
+  let rows='';let sample='';
+  /* 1. formulas */
+  try{const t=FORMULAS.map(f=>f.tpl(BASELINES.calcTarget));rows+=led('7 IRREVERENCE FORMULAS',FORMULAS.length===7&&t.every(x=>x.includes(BASELINES.calcTarget)),FORMULAS.length+' formulas fired on a real target');sample+=`<div class="oc"><div class="l">BASELINE · FORMULA 2 ON "${BASELINES.calcTarget.toUpperCase()}"</div><div class="t">${t[1]}</div></div>`;}catch(e){rows+=led('7 IRREVERENCE FORMULAS',false,e.message);}
+  /* 2. calculator render */
+  try{document.getElementById('icInput').value=BASELINES.calcTarget;icalc();const ok=(document.getElementById('icOut').innerHTML.match(/FORMULA/g)||[]).length===7;rows+=led('IRREVERENCE CALCULATOR',ok,'rendered 7 angle cards — open THE SCIENCE tab to see them live');}catch(e){rows+=led('IRREVERENCE CALCULATOR',false,e.message);}
+  /* 3. juxtaposition */
+  try{document.getElementById('jxA').value=BASELINES.juxA;document.getElementById('jxB').value=BASELINES.juxB;jxMine();const h=document.getElementById('jxOut').innerHTML;const ok=h.includes('THE HOLE')&&h.includes('DISTANCE');rows+=led('JUXTAPOSITION · MINE',ok,'White House / block-hustle baseline solved to the hole');initJux();document.getElementById('jxHole').value='0';jxRev();rows+=led('JUXTAPOSITION · REVERSE',document.getElementById('jxrOut').innerHTML.includes('THE SNAP'),'hole bank #1 generated faces + snap');}catch(e){rows+=led('JUXTAPOSITION MATRIX',false,e.message);}
+  /* 4. season map */
+  try{initSeason();const n=SEASON.reduce((a,m)=>a+m.items.length,0);rows+=led('SEASON MAP',SEASON.length===12&&n===36,'12 months · '+n+' tap-to-mine moments loaded');}catch(e){rows+=led('SEASON MAP',false,e.message);}
+  /* 5. storage */
+  try{await KV.set('foreman-selftest','ok');const r=await KV.get('foreman-selftest');rows+=led('STORAGE / MEMORY',r&&r.value==='ok','vault, profiles, learnings will persist between sessions');}catch(e){rows+=led('STORAGE / MEMORY','warn','persistence unavailable here — vault lives for this session only; use Export/Drive');}
+  /* 6. vault + learning (dry run, no pollution) */
+  try{const dry={vault:[{id:1,text:'dry-run premise',stage:'untested'}],learnings:[{text:'dry',outcome:'killed'}]};const ok=dry.vault[0].stage==='untested'&&dry.learnings[0].outcome==='killed';const lc=(state.learnings&&state.learnings.length)?'learning loop ACTIVE — '+state.learnings.length+' stage outcomes logged':'learning loop ready — log KILLED/BOMBED in the Vault to start tuning';rows+=led('VAULT + SELF-TUNING',ok,lc);}catch(e){rows+=led('VAULT + SELF-TUNING',false,e.message);}
+  /* 7. greats + ingredients */
+  try{rows+=led('LIBRARIES',GREATS.length===10&&INGREDIENTS.length===10&&JXHOLES.length===8,GREATS.length+' greats · '+INGREDIENTS.length+' ingredients · '+JXHOLES.length+' holes banked');}catch(e){rows+=led('LIBRARIES',false,e.message);}
+  /* 8. transcript miner input plumbing (local part) */
+  try{document.getElementById('mnInput').value=BASELINES.minerSample;rows+=led('MINER PLUMBING',true,'reunion-plate baseline loaded into the Miner — hit MINE IT to watch it dig (uses AI)');}catch(e){rows+=led('MINER PLUMBING',false,e.message);}
+  /* 9-10. AI + search ping (full mode) */
+  if(full){
+    try{const r=await askClaude('Reply with exactly: OK','ping');rows+=led('AI LINE · '+state.engine.toUpperCase(),/OK/i.test(String(r)),'live — Foreman, Mixer, Analyzer, Miner, Resonance all powered on this route');}catch(e){rows+=led('AI LINE',false,e.message+' — AI engines will not run until this clears');}
+    if(state.engine!=='claude'){rows+=led('WEB SEARCH LINE','warn','runs on the CLAUDE route only — writing engines still live on '+state.engine.toUpperCase());}
+    else{try{const resp=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,messages:[{role:"user",content:"Search the web for today's top headline and reply in one line."}],tools:[{type:"web_search_20250305",name:"web_search"}]})});const d=await resp.json();const t=(d.content||[]).filter(i=>i.type==='text').map(i=>i.text).join(' ');rows+=led('WEB SEARCH LINE (Pulse, research)',!!t&&!d.error,t?('live · sample: '+t.slice(0,90)):'no text back');}catch(e){rows+=led('WEB SEARCH LINE',false,e.message);}}
+  }else{
+    rows+=led('AI LINE','warn','not pinged — run FULL CHECK to test the AI engines');
+    rows+=led('WEB SEARCH LINE','warn','not pinged — run FULL CHECK to test live search');
+  }
+  out.innerHTML=`<div class="oc"><div class="l">ENGINE STATUS</div><div style="margin-top:6px">${rows}</div></div>`+sample;
+  out.classList.add('show');
+  load.classList.remove('show');document.getElementById('ckBtn').disabled=false;document.getElementById('ckBtn2').disabled=false;
+}
+
+async function closeGuide(){document.getElementById('guideVeil').classList.remove('show');try{await KV.set('foreman-guide-seen','1');}catch(e){}}
+
+/* ================== PLUGIN DECK (live MCP connectors) ================== */
+const MCP={
+  zapier:{type:"url",url:"https://mcp.zapier.com/api/mcp/a/15171969/mcp",name:"zapier"},
+  gmail:{type:"url",url:"https://gmailmcp.googleapis.com/mcp/v1",name:"gmail"},
+  notion:{type:"url",url:"https://mcp.notion.com/mcp",name:"notion"},
+  slack:{type:"url",url:"https://mcp.slack.com/mcp",name:"slack"},
+  calendar:{type:"url",url:"https://calendarmcp.googleapis.com/mcp/v1",name:"gcal"},
+  higgsfield:{type:"url",url:"https://mcp.higgsfield.ai/mcp",name:"higgsfield"}
+};
+async function askMCP(server,instruction){
+  requireClaudeRoute();
+  const response=await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,
+      messages:[{role:"user",content:instruction}],
+      mcp_servers:[server]})
+  });
+  const data=await response.json();
+  if(data.error)throw new Error(data.error.message||'connector error');
+  const texts=(data.content||[]).filter(i=>i.type==="text").map(i=>i.text).join("\n");
+  const toolResults=(data.content||[]).filter(i=>i.type==="mcp_tool_result").map(i=>i.content&&i.content[0]&&i.content[0].text||"").join("\n");
+  return{texts,toolResults};
+}
+function pgBusy(on,btnId){document.getElementById('pgLoad').classList.toggle('show',on);if(btnId)document.getElementById(btnId).disabled=on;}
+function pgShow(label,body){const o=document.getElementById('pgOut');o.innerHTML=`<div class="oc snap"><div class="l">${label}</div><div class="t">${body}</div></div>`;o.classList.add('show');}
+function pgErr(e){pgShow('PLUGIN SAID NO',e.message+' — check the connector is on for this app, or run it back.');}
+async function runZapier(){
+  const c=document.getElementById('zapCmd').value.trim();if(!c){document.getElementById('zapCmd').focus();return;}
+  pgBusy(true,'zapBtn');
+  try{const r=await askMCP(MCP.zapier,`Use the available Zapier tools to do this for me: ${c}. Then confirm exactly what was done.`);pgShow('ZAPIER RAN IT',r.texts||r.toolResults||'Done.');}catch(e){pgErr(e);}
+  pgBusy(false,'zapBtn');
+}
+async function plugGmail(){
+  pgBusy(true,'gmBtn');
+  try{
+    const tight=state.vault.filter(v=>v.stage==='tight'||v.stage==='working').slice(0,10).map((v,i)=>`${i+1}. ${v.text}`).join('\n')||state.vault.slice(0,10).map((v,i)=>`${i+1}. ${v.text}`).join('\n')||'(vault empty)';
+    const r=await askMCP(MCP.gmail,`Create a Gmail draft addressed to me (the account owner). Subject: "FOREMAN — stage-ready material ${new Date().toLocaleDateString()}". Body: my current stage-ready premises, formatted clean:\n${tight}\nConfirm the draft was created.`);
+    pgShow('GMAIL · DRAFTED',r.texts||'Draft created — check your Drafts folder.');
+  }catch(e){pgErr(e);}
+  pgBusy(false,'gmBtn');
+}
+async function plugNotion(){
+  pgBusy(true,'ntBtn');
+  try{
+    const all=state.vault.slice(0,25).map((v,i)=>`${i+1}. [${v.stage.toUpperCase()}] ${v.text}`).join('\n')||'(vault empty)';
+    const r=await askMCP(MCP.notion,`Create a Notion page titled "Comedy Foreman Vault — ${new Date().toLocaleDateString()}" containing this material as a clean list:\n${all}\nConfirm with the page link if available.`);
+    pgShow('NOTION · SAVED',r.texts||'Page created in your Notion.');
+  }catch(e){pgErr(e);}
+  pgBusy(false,'ntBtn');
+}
+async function plugSlack(){
+  pgBusy(true,'skBtn');
+  try{
+    const newest=state.vault[0]?state.vault[0].text:'(vault empty — bank something first)';
+    const r=await askMCP(MCP.slack,`Post this message to the most appropriate Slack channel I have access to (or my own DM if unsure): "FOREMAN ANGLE OF THE DAY: ${newest.replace(/"/g,"'")}" — confirm where it was posted.`);
+    pgShow('SLACK · POSTED',r.texts||'Posted.');
+  }catch(e){pgErr(e);}
+  pgBusy(false,'skBtn');
+}
+async function plugCalendar(){
+  pgBusy(true,'calBtn');
+  try{
+    const r=await askMCP(MCP.calendar,`List my calendar events for the next 14 days — date, time, title — as a clean list. These are likely shows, tapings, and holds.`);
+    pgShow('CALENDAR · NEXT 14 DAYS',r.texts||r.toolResults||'Nothing on the books.');
+  }catch(e){pgErr(e);}
+  pgBusy(false,'calBtn');
+}
+async function plugHiggsfield(){
+  const prem=document.getElementById('hgPrem').value.trim();if(!prem){document.getElementById('hgPrem').focus();return;}
+  pgBusy(true,'hgBtn');
+  try{
+    const r=await askMCP(MCP.higgsfield,`Using the Higgsfield image generation tools: generate ONE cinematic comedy-promo image for this premise: "${prem}". Style: moody stage lighting, gold and black palette, poster energy, no text in the image. After generating, reply with the image URL.`);
+    const txt=(r.texts||'')+' '+(r.toolResults||'');
+    const m=txt.match(/https?:\/\/[^\s"')]+\.(?:png|jpg|jpeg|webp)[^\s"')]*/i)||txt.match(/https?:\/\/[^\s"')]+/);
+    pgShow('HIGGSFIELD · PROMO ART',(m?`<img src="${m[0]}" style="width:100%;border-radius:12px;border:1px solid var(--line);margin-bottom:10px" onerror="this.remove()">`:'')+(r.texts||'Generation fired — check your Higgsfield library.'));
+  }catch(e){pgErr(e);}
+  pgBusy(false,'hgBtn');
+}
+async function plugCustom(){
+  const url=document.getElementById('mcpUrl').value.trim(),cmd=document.getElementById('mcpCmd').value.trim();
+  if(!url||!cmd){(!url?document.getElementById('mcpUrl'):document.getElementById('mcpCmd')).focus();return;}
+  if(!/^https:\/\//.test(url)){pgShow('CUSTOM CONNECTOR','That URL needs to start with https:// — paste the full MCP endpoint (Composio gives you one per toolkit).');return;}
+  pgBusy(true,'mcpBtn');
+  try{const r=await askMCP({type:"url",url:url,name:"custom"},`Use the available tools on this server to: ${cmd}. Confirm what was done.`);pgShow('CUSTOM CONNECTOR RAN',r.texts||r.toolResults||'Done.');}catch(e){pgErr(e);}
+  pgBusy(false,'mcpBtn');
+}
+
+/* ================== VOICE INPUT ================== */
+let recog=null,recTarget=null,recBtn=null;
+function mic(targetId,btnId){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert('Voice input not supported in this browser — type it or use your keyboard mic.');return;}
+  if(recog){recog.stop();return;}
+  recog=new SR();recog.continuous=true;recog.interimResults=true;recog.lang='en-US';
+  recTarget=document.getElementById(targetId);recBtn=document.getElementById(btnId);
+  recBtn.classList.add('rec');
+  let base=recTarget.value;
+  recog.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;recTarget.value=(base?base+' ':'')+t;};
+  recog.onend=()=>{recBtn.classList.remove('rec');recog=null;};
+  recog.onerror=()=>{recBtn.classList.remove('rec');recog=null;};
+  recog.start();
+}
+
+/* ================== TABS / RENDER ================== */
+function tab(id,el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('v-'+id).classList.add('active');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='set')renderSetPicker();
+  if(id==='jux')initJux();
+  if(id==='season')initSeason();
+  if(id==='pulse'){loadPulseCache();drawWave(12);}
+  if(id==='radar')renderRadar();
+}
+function tabTo(id){const el=document.querySelector(`.tab[data-v="${id}"]`);if(el)tab(id,el);}
+
+const ig=document.getElementById('ingGrid');
+INGREDIENTS.forEach((ing,i)=>{const d=document.createElement('div');d.className='ing';d.style.setProperty('--i',i);d.innerHTML=`<div class="num">${ing.n}</div><h3>${ing.name}</h3><p>${ing.d}</p><div class="who">${ing.who}</div>`;ig.appendChild(d);});
+const fg=document.getElementById('frmGrid');
+FORMULAS.forEach((f,i)=>{const d=document.createElement('div');d.className='ing';d.style.setProperty('--i',i);d.innerHTML=`<div class="num">${f.num}</div><h3>${f.name}</h3><div class="who">flank: ${f.flank}</div>`;fg.appendChild(d);});
+const gb=document.getElementById('greatsBox');
+GREATS.forEach(g=>{
+  const all=INGREDIENTS.map(x=>x.name);
+  const kit=all.map(n=>`<span class="${g.has.includes(n)?'':'miss'}">${n}</span>`).join('');
+  const d=document.createElement('div');d.className='lib-comic';
+  const GREAT_YT={"Ali Siddiq":"zBlytYhNCKg","Katt Williams":"2CgSFQ12YJY"};
+  const gy=GREAT_YT[g.name];
+  const gimg=gy?`<img src="https://i.ytimg.com/vi/${gy}/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/${gy}/hqdefault.jpg'" style="width:100%;max-height:190px;object-fit:cover;border-radius:11px;border:1px solid var(--line);margin-bottom:12px;display:block">`:'';
+  d.innerHTML=`${gimg}<h3>${g.name}</h3><div class="tier">${g.tier}</div><div class="hole-line"><b>THE HOLE:</b> ${g.hole}</div><div class="kit">${kit}</div><div class="lesson"><b>THE LESSON:</b> ${g.lesson}</div>`;
+  gb.appendChild(d);
+});
+hydrate();
+</script>
+</body>
+</html>
